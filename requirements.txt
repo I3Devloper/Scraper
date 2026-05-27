@@ -1,0 +1,38 @@
+# Unified requirements for the LA DataScraper suite
+# Install with: pip install -r requirements.txt
+
+# ── Core & Environment ──────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+nest_asyncio>=1.6.0
+
+# ── Streamlit & UI ──────────────────────────────────────────────────────────
+streamlit>=1.39.0
+streamlit-autorefresh>=1.0.1
+
+# ── HTTP / Web Scraping ─────────────────────────────────────────────────────
+requests>=2.32.0
+httpx>=0.28.0
+beautifulsoup4>=4.12.0
+trafilatura>=2.0.0
+lxml>=5.0.0
+ddgs>=7.0
+
+# ── Data Processing ─────────────────────────────────────────────────────────
+pandas>=2.2.0
+
+# ── AI / LLM Clients ────────────────────────────────────────────────────────
+openai>=1.0.0
+langchain-google-genai>=2.1.0
+
+# ── Browser Automation ──────────────────────────────────────────────────────
+browser-use>=0.12.0
+playwright>=1.40.0
+
+# ── Firecrawl (self-hosted) ─────────────────────────────────────────────────
+firecrawl-py>=1.0.0
+
+# ── Validation ──────────────────────────────────────────────────────────────
+pydantic>=2.0.0
+
+# ── Terminal UI ─────────────────────────────────────────────────────────────
+rich>=13.0.0

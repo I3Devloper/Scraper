@@ -1,0 +1,7882 @@
+[
+    {
+        "title": "3D Printing",
+        "alias": "3dprinting",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Abruzzese",
+        "alias": "abruzzese",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Absinthe Bars",
+        "alias": "absinthebars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Acai Bowls",
+        "alias": "acaibowls",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Accessories",
+        "alias": "accessories",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Accountants",
+        "alias": "accountants",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Acne Treatment",
+        "alias": "acnetreatment",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Active Life",
+        "alias": "active",
+        "parent_alias": ""
+    },
+    {
+        "title": "Acupuncture",
+        "alias": "acupuncture",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Addiction Medicine",
+        "alias": "addictionmedicine",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Adoption Services",
+        "alias": "adoptionservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Adult Shops",
+        "alias": "adult",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Adult Education",
+        "alias": "adultedu",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Adult Entertainment",
+        "alias": "adultentertainment",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Advertising",
+        "alias": "advertising",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Aerial Fitness",
+        "alias": "aerialfitness",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Aerial Tours",
+        "alias": "aerialtours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Aestheticians",
+        "alias": "aestheticians",
+        "parent_alias": "medicalspa"
+    },
+    {
+        "title": "Afghan",
+        "alias": "afghani",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "African",
+        "alias": "african",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Afro-Brazilian",
+        "alias": "afrobrazilian",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Agriturismi",
+        "alias": "agriturismi",
+        "parent_alias": "hotels"
+    },
+    {
+        "title": "Aircraft Dealers",
+        "alias": "aircraftdealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Aircraft Repairs",
+        "alias": "aircraftrepairs",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Air Duct Cleaning",
+        "alias": "airductcleaning",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Airlines",
+        "alias": "airlines",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Airport Shuttles",
+        "alias": "airport_shuttles",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Airport Lounges",
+        "alias": "airportlounges",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Airports",
+        "alias": "airports",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Airport Terminals",
+        "alias": "airportterminals",
+        "parent_alias": "airports"
+    },
+    {
+        "title": "Airsoft",
+        "alias": "airsoft",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Alentejo",
+        "alias": "alentejo",
+        "parent_alias": "portuguese"
+    },
+    {
+        "title": "Algarve",
+        "alias": "algarve",
+        "parent_alias": "portuguese"
+    },
+    {
+        "title": "Allergists",
+        "alias": "allergist",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Alsatian",
+        "alias": "alsatian",
+        "parent_alias": "french"
+    },
+    {
+        "title": "Alternative Medicine",
+        "alias": "alternativemedicine",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Altoatesine",
+        "alias": "altoatesine",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Amateur Sports Teams",
+        "alias": "amateursportsteams",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Amusement Parks",
+        "alias": "amusementparks",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Andalusian",
+        "alias": "andalusian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Anesthesiologists",
+        "alias": "anesthesiologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Animal Assisted Therapy",
+        "alias": "animalassistedtherapy",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Holistic Animal Care",
+        "alias": "animalholistic",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Animal Physical Therapy",
+        "alias": "animalphysicaltherapy",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Animal Shelters",
+        "alias": "animalshelters",
+        "parent_alias": "pets"
+    },
+    {
+        "title": "Antiques",
+        "alias": "antiques",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Apartment Agents",
+        "alias": "apartmentagents",
+        "parent_alias": "realestateagents"
+    },
+    {
+        "title": "Apartments",
+        "alias": "apartments",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Appliances",
+        "alias": "appliances",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Appraisal Services",
+        "alias": "appraisalservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Apulian",
+        "alias": "apulian",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Aquariums",
+        "alias": "aquariums",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Aquarium Services",
+        "alias": "aquariumservices",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Arabic",
+        "alias": "arabian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Arab Pizza",
+        "alias": "arabpizza",
+        "parent_alias": "arabian"
+    },
+    {
+        "title": "Arcades",
+        "alias": "arcades",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Archery",
+        "alias": "archery",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Architects",
+        "alias": "architects",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Architectural Tours",
+        "alias": "architecturaltours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Argentine",
+        "alias": "argentine",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Armenian",
+        "alias": "armenian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Arroceria / Paella",
+        "alias": "arroceria_paella",
+        "parent_alias": "spanish"
+    },
+    {
+        "title": "Art Classes",
+        "alias": "artclasses",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Art Consultants",
+        "alias": "artconsultants",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Artificial Turf",
+        "alias": "artificialturf",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Art Installation",
+        "alias": "artinstallation",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Art Museums",
+        "alias": "artmuseums",
+        "parent_alias": "museums"
+    },
+    {
+        "title": "Art Restoration",
+        "alias": "artrestoration",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Arts & Entertainment",
+        "alias": "arts",
+        "parent_alias": ""
+    },
+    {
+        "title": "Arts & Crafts",
+        "alias": "artsandcrafts",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Art Schools",
+        "alias": "artschools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Art Space Rentals",
+        "alias": "artspacerentals",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Art Supplies",
+        "alias": "artsupplies",
+        "parent_alias": "artsandcrafts"
+    },
+    {
+        "title": "Art Tours",
+        "alias": "arttours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Asian Fusion",
+        "alias": "asianfusion",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Assisted Living Facilities",
+        "alias": "assistedliving",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Astrologers",
+        "alias": "astrologers",
+        "parent_alias": "psychic_astrology"
+    },
+    {
+        "title": "Asturian",
+        "alias": "asturian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Ateliers",
+        "alias": "ateliers",
+        "parent_alias": "artsandcrafts"
+    },
+    {
+        "title": "Attraction Farms",
+        "alias": "attractionfarms",
+        "parent_alias": "farms"
+    },
+    {
+        "title": "ATV Rentals/Tours",
+        "alias": "atvrentals",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Auction Houses",
+        "alias": "auctionhouses",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Audiologist",
+        "alias": "audiologist",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Audio/Visual Equipment Rental",
+        "alias": "audiovisualequipmentrental",
+        "parent_alias": "partyequipmentrentals"
+    },
+    {
+        "title": "Australian",
+        "alias": "australian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Austrian",
+        "alias": "austrian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Authorized Postal Representative",
+        "alias": "authorized_postal_representative",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Automotive",
+        "alias": "auto",
+        "parent_alias": ""
+    },
+    {
+        "title": "Auto Detailing",
+        "alias": "auto_detailing",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Auto Customization",
+        "alias": "autocustomization",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Car Inspectors",
+        "alias": "autodamageassessment",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Auto Electric Services",
+        "alias": "autoelectric",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Auto Glass Services",
+        "alias": "autoglass",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Auto Insurance",
+        "alias": "autoinsurance",
+        "parent_alias": "insurance"
+    },
+    {
+        "title": "Auto Loan Providers",
+        "alias": "autoloanproviders",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Auto Parts & Supplies",
+        "alias": "autopartssupplies",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Auto Repair",
+        "alias": "autorepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Auto Security",
+        "alias": "autosecurity",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Auto Upholstery",
+        "alias": "autoupholstery",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Auvergnat",
+        "alias": "auvergnat",
+        "parent_alias": "french"
+    },
+    {
+        "title": "Aviation Services",
+        "alias": "aviationservices",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Awnings",
+        "alias": "awnings",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Axe Throwing",
+        "alias": "axethrowing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Ayurveda",
+        "alias": "ayurveda",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Azores",
+        "alias": "azores",
+        "parent_alias": "portuguese"
+    },
+    {
+        "title": "Baby Gear & Furniture",
+        "alias": "baby_gear",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Backflow Services",
+        "alias": "backflowservices",
+        "parent_alias": "plumbing"
+    },
+    {
+        "title": "Backshop",
+        "alias": "backshop",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Baden",
+        "alias": "baden",
+        "parent_alias": "german"
+    },
+    {
+        "title": "Badminton",
+        "alias": "badminton",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Bagels",
+        "alias": "bagels",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Baguettes",
+        "alias": "baguettes",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Bail Bondsmen",
+        "alias": "bailbondsmen",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Bakeries",
+        "alias": "bakeries",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Balloon Services",
+        "alias": "balloonservices",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Bangladeshi",
+        "alias": "bangladeshi",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Bankruptcy Law",
+        "alias": "bankruptcy",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Banks & Credit Unions",
+        "alias": "banks",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Barbers",
+        "alias": "barbers",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Bar Crawl",
+        "alias": "barcrawl",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Barre Classes",
+        "alias": "barreclasses",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Bars",
+        "alias": "bars",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Bartenders",
+        "alias": "bartenders",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Bartending Schools",
+        "alias": "bartendingschools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Baseball Fields",
+        "alias": "baseballfields",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Basketball Courts",
+        "alias": "basketballcourts",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Basque",
+        "alias": "basque",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Bathing Area",
+        "alias": "bathing_area",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Battery Stores",
+        "alias": "batterystores",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Batting Cages",
+        "alias": "battingcages",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Bavarian",
+        "alias": "bavarian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Barbeque",
+        "alias": "bbq",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Beach Bars",
+        "alias": "beachbars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Beach Equipment Rentals",
+        "alias": "beachequipmentrental",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Beaches",
+        "alias": "beaches",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Beach Volleyball",
+        "alias": "beachvolleyball",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Beauty & Spas",
+        "alias": "beautysvc",
+        "parent_alias": ""
+    },
+    {
+        "title": "Bed & Breakfast",
+        "alias": "bedbreakfast",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Beer, Wine & Spirits",
+        "alias": "beer_and_wine",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Beer Bar",
+        "alias": "beerbar",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Beer Garden",
+        "alias": "beergarden",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Beer Gardens",
+        "alias": "beergardens",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Beer Hall",
+        "alias": "beerhall",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Beer Tours",
+        "alias": "beertours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Behavior Analysts",
+        "alias": "behavioranalysts",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Beira",
+        "alias": "beira",
+        "parent_alias": "portuguese"
+    },
+    {
+        "title": "Beisl",
+        "alias": "beisl",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Belgian",
+        "alias": "belgian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Bento",
+        "alias": "bento",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Berrichon",
+        "alias": "berrichon",
+        "parent_alias": "french"
+    },
+    {
+        "title": "Bespoke Clothing",
+        "alias": "bespoke",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Betting Centers",
+        "alias": "bettingcenters",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Beverage Store",
+        "alias": "beverage_stores",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Bicycle Paths",
+        "alias": "bicyclepaths",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Bicycles",
+        "alias": "bicycles",
+        "parent_alias": ""
+    },
+    {
+        "title": "Bike Repair/Maintenance",
+        "alias": "bike_repair_maintenance",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Bike Associations",
+        "alias": "bikeassociations",
+        "parent_alias": "bicycles"
+    },
+    {
+        "title": "Bike Parking",
+        "alias": "bikeparking",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Bike Rentals",
+        "alias": "bikerentals",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Bike Repair",
+        "alias": "bikerepair",
+        "parent_alias": "bicycles"
+    },
+    {
+        "title": "Bikes",
+        "alias": "bikes",
+        "parent_alias": "sportgoods"
+    },
+    {
+        "title": "Bike Sharing",
+        "alias": "bikesharing",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Bike Shop",
+        "alias": "bikeshop",
+        "parent_alias": "bicycles"
+    },
+    {
+        "title": "Bike tours",
+        "alias": "biketours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Billing Services",
+        "alias": "billingservices",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Bingo Halls",
+        "alias": "bingo",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Biohazard Cleanup",
+        "alias": "biohazardcleanup",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Bird Shops",
+        "alias": "birdshops",
+        "parent_alias": "petstore"
+    },
+    {
+        "title": "Bistros",
+        "alias": "bistros",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Black Sea",
+        "alias": "blacksea",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Shades & Blinds",
+        "alias": "blinds",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Blood & Plasma Donation Centers",
+        "alias": "blooddonation",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Blowfish",
+        "alias": "blowfish",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Blow Dry/Out Services",
+        "alias": "blowoutservices",
+        "parent_alias": "hair"
+    },
+    {
+        "title": "Boat Charters",
+        "alias": "boatcharters",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Boat Dealers",
+        "alias": "boatdealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Boating",
+        "alias": "boating",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Boat Parts & Supplies",
+        "alias": "boatpartsandsupplies",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Boat Repair",
+        "alias": "boatrepair",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Boat Tours",
+        "alias": "boattours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Bobsledding",
+        "alias": "bobsledding",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Bocce Ball",
+        "alias": "bocceball",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Body Contouring",
+        "alias": "bodycontouring",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Body Shops",
+        "alias": "bodyshops",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Bookbinding",
+        "alias": "bookbinding",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Bookkeepers",
+        "alias": "bookkeepers",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Bookstores",
+        "alias": "bookstores",
+        "parent_alias": "media"
+    },
+    {
+        "title": "Boot Camps",
+        "alias": "bootcamps",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Boudoir Photography",
+        "alias": "boudoirphotography",
+        "parent_alias": "photographers"
+    },
+    {
+        "title": "Bounce House Rentals",
+        "alias": "bouncehouserentals",
+        "parent_alias": "partyequipmentrentals"
+    },
+    {
+        "title": "Bourguignon",
+        "alias": "bourguignon",
+        "parent_alias": "french"
+    },
+    {
+        "title": "Bowling",
+        "alias": "bowling",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Boxing",
+        "alias": "boxing",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Brasseries",
+        "alias": "brasseries",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Brazilian",
+        "alias": "brazilian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Brazilian Empanadas",
+        "alias": "brazilianempanadas",
+        "parent_alias": "brazilian"
+    },
+    {
+        "title": "Brazilian Jiu-jitsu",
+        "alias": "brazilianjiujitsu",
+        "parent_alias": "martialarts"
+    },
+    {
+        "title": "Breakfast & Brunch",
+        "alias": "breakfast_brunch",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Breweries",
+        "alias": "breweries",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Brewing Supplies",
+        "alias": "brewingsupplies",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Brewpubs",
+        "alias": "brewpubs",
+        "parent_alias": "breweries"
+    },
+    {
+        "title": "Bridal",
+        "alias": "bridal",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "British",
+        "alias": "british",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Bubble Soccer",
+        "alias": "bubblesoccer",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Bubble Tea",
+        "alias": "bubbletea",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Buddhist Temples",
+        "alias": "buddhist_temples",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Buffets",
+        "alias": "buffets",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Building Supplies",
+        "alias": "buildingsupplies",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Bulgarian",
+        "alias": "bulgarian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Bulk Billing",
+        "alias": "bulkbilling",
+        "parent_alias": "medcenters"
+    },
+    {
+        "title": "Bungee Jumping",
+        "alias": "bungeejumping",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Burgers",
+        "alias": "burgers",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Burmese",
+        "alias": "burmese",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Buses",
+        "alias": "buses",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Business Consulting",
+        "alias": "businessconsulting",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Business Financing",
+        "alias": "businessfinancing",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Business Law",
+        "alias": "businesslawyers",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Bus Rental",
+        "alias": "busrental",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Bus Stations",
+        "alias": "busstations",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Bus Tours",
+        "alias": "bustours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Butcher",
+        "alias": "butcher",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Counseling & Mental Health",
+        "alias": "c_and_mh",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Cabaret",
+        "alias": "cabaret",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Cabinetry",
+        "alias": "cabinetry",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Cable Cars",
+        "alias": "cablecars",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Cafes",
+        "alias": "cafes",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Cafeteria",
+        "alias": "cafeteria",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Cajun/Creole",
+        "alias": "cajun",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Patisserie/Cake Shop",
+        "alias": "cakeshop",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Calabrian",
+        "alias": "calabrian",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Calligraphy",
+        "alias": "calligraphy",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Cambodian",
+        "alias": "cambodian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Campgrounds",
+        "alias": "campgrounds",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Candle Stores",
+        "alias": "candlestores",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Candy Stores",
+        "alias": "candy",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Cannabis Clinics",
+        "alias": "cannabis_clinics",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Cannabis Collective",
+        "alias": "cannabiscollective",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Cannabis Dispensaries",
+        "alias": "cannabisdispensaries",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Medical Cannabis Referrals",
+        "alias": "cannabisreferrals",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Cannabis Tours",
+        "alias": "cannabistours",
+        "parent_alias": "cannabis_clinics"
+    },
+    {
+        "title": "Canteen",
+        "alias": "canteen",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Cantonese",
+        "alias": "cantonese",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Canyoneering",
+        "alias": "canyoneering",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Car Dealers",
+        "alias": "car_dealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Car Auctions",
+        "alias": "carauctions",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Car Brokers",
+        "alias": "carbrokers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Car Buyers",
+        "alias": "carbuyers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Cardio Classes",
+        "alias": "cardioclasses",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Cardiologists",
+        "alias": "cardiology",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Career Counseling",
+        "alias": "careercounseling",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Caribbean",
+        "alias": "caribbean",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Caricatures",
+        "alias": "caricatures",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Carousels",
+        "alias": "carousels",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Carpenters",
+        "alias": "carpenters",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Carpet Cleaning",
+        "alias": "carpet_cleaning",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Carpet Dyeing",
+        "alias": "carpetdyeing",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Carpeting",
+        "alias": "carpeting",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Carpet Installation",
+        "alias": "carpetinstallation",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Car Rental",
+        "alias": "carrental",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Car Share Services",
+        "alias": "carshares",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Car Wash",
+        "alias": "carwash",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Car Window Tinting",
+        "alias": "carwindowtinting",
+        "parent_alias": "autoglass"
+    },
+    {
+        "title": "Casinos",
+        "alias": "casinos",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Castles",
+        "alias": "castles",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Catalan",
+        "alias": "catalan",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Caterers",
+        "alias": "catering",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Mobile Phone Accessories",
+        "alias": "cellphoneaccessories",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Central Brazilian",
+        "alias": "centralbrazilian",
+        "parent_alias": "brazilian"
+    },
+    {
+        "title": "Ceremonial Clothing",
+        "alias": "ceremonialclothing",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Challenge Courses",
+        "alias": "challengecourses",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Champagne Bars",
+        "alias": "champagne_bars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Chech",
+        "alias": "chech",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Chee Kufta",
+        "alias": "cheekufta",
+        "parent_alias": "turkish"
+    },
+    {
+        "title": "Cheerleading",
+        "alias": "cheerleading",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Cheese Shops",
+        "alias": "cheese",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Cheesesteaks",
+        "alias": "cheesesteaks",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Cheese Tasting Classes",
+        "alias": "cheesetastingclasses",
+        "parent_alias": "tastingclasses"
+    },
+    {
+        "title": "Chicken Wings",
+        "alias": "chicken_wings",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Chicken Shop",
+        "alias": "chickenshop",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Childbirth Education",
+        "alias": "childbirthedu",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Child Care & Day Care",
+        "alias": "childcare",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Children's Clothing",
+        "alias": "childcloth",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Childproofing",
+        "alias": "childproofing",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Children's Museums",
+        "alias": "childrensmuseums",
+        "parent_alias": "museums"
+    },
+    {
+        "title": "Chilean",
+        "alias": "chilean",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Chimney Cakes",
+        "alias": "chimneycakes",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Chimney Sweeps",
+        "alias": "chimneysweeps",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Chinese",
+        "alias": "chinese",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Chinese Bazaar",
+        "alias": "chinesebazaar",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Chinese Martial Arts",
+        "alias": "chinesemartialarts",
+        "parent_alias": "martialarts"
+    },
+    {
+        "title": "Chiropractors",
+        "alias": "chiropractors",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Chocolatiers & Shops",
+        "alias": "chocolate",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Choirs",
+        "alias": "choirs",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Christmas Trees",
+        "alias": "christmastrees",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Churches",
+        "alias": "churches",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Churros",
+        "alias": "churros",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Cideries",
+        "alias": "cideries",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Cigar Bars",
+        "alias": "cigarbars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Circuit Training Gyms",
+        "alias": "circuittraininggyms",
+        "parent_alias": "gyms"
+    },
+    {
+        "title": "Circus Schools",
+        "alias": "circusschools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Civic Center",
+        "alias": "civiccenter",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Climbing",
+        "alias": "climbing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Clock Repair",
+        "alias": "clockrepair",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Clothing Rental",
+        "alias": "clothingrental",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Clowns",
+        "alias": "clowns",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Club Crawl",
+        "alias": "clubcrawl",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Cocktail Bars",
+        "alias": "cocktailbars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Coffee & Tea",
+        "alias": "coffee",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Coffee Roasteries",
+        "alias": "coffeeroasteries",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Coffeeshops",
+        "alias": "coffeeshops",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Coffee & Tea Supplies",
+        "alias": "coffeeteasupplies",
+        "parent_alias": "food"
+    },
+    {
+        "title": "College Counseling",
+        "alias": "collegecounseling",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Colleges & Universities",
+        "alias": "collegeuniv",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Colombian",
+        "alias": "colombian",
+        "parent_alias": "latin"
+    },
+    {
+        "title": "Colonics",
+        "alias": "colonics",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Comedy Clubs",
+        "alias": "comedyclubs",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Comfort Food",
+        "alias": "comfortfood",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Comic Books",
+        "alias": "comicbooks",
+        "parent_alias": "media"
+    },
+    {
+        "title": "Commercial Real Estate",
+        "alias": "commercialrealestate",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Commissioned Artists",
+        "alias": "commissionedartists",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Community Book Box",
+        "alias": "communitybookbox",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Community Centers",
+        "alias": "communitycenters",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Community Gardens",
+        "alias": "communitygardens",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Computers",
+        "alias": "computers",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Concept Shops",
+        "alias": "concept_shops",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Concierge Medicine",
+        "alias": "conciergemedicine",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Condominiums",
+        "alias": "condominiums",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Congee",
+        "alias": "congee",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Consumer Law",
+        "alias": "consumerlaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Contract Law",
+        "alias": "contractlaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "General Contractors",
+        "alias": "contractors",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Convenience Stores",
+        "alias": "convenience",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Conveyor Belt Sushi",
+        "alias": "conveyorsushi",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Cooking Classes",
+        "alias": "cookingclasses",
+        "parent_alias": "artsandcrafts"
+    },
+    {
+        "title": "Cooking Schools",
+        "alias": "cookingschools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Printing Services",
+        "alias": "copyshops",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Corsican",
+        "alias": "corsican",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Cosmetic Dentists",
+        "alias": "cosmeticdentists",
+        "parent_alias": "dentists"
+    },
+    {
+        "title": "Cosmetics & Beauty Supply",
+        "alias": "cosmetics",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Cosmetic Surgeons",
+        "alias": "cosmeticsurgeons",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Cosmetology Schools",
+        "alias": "cosmetology_schools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Costumes",
+        "alias": "costumes",
+        "parent_alias": "artsandcrafts"
+    },
+    {
+        "title": "Countertop Installation",
+        "alias": "countertopinstall",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Country Clubs",
+        "alias": "countryclubs",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Country Dance Halls",
+        "alias": "countrydancehalls",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Couriers & Delivery Services",
+        "alias": "couriers",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Courthouses",
+        "alias": "courthouses",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Court Reporters",
+        "alias": "courtreporters",
+        "parent_alias": "legalservices"
+    },
+    {
+        "title": "CPR Classes",
+        "alias": "cprclasses",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Crane Services",
+        "alias": "craneservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Cremation Services",
+        "alias": "cremationservices",
+        "parent_alias": "funeralservices"
+    },
+    {
+        "title": "Creperies",
+        "alias": "creperies",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Criminal Defense Law",
+        "alias": "criminaldefense",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Crisis Pregnancy Centers",
+        "alias": "crisispregnancycenters",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Cryotherapy",
+        "alias": "cryotherapy",
+        "parent_alias": "health"
+    },
+    {
+        "title": "CSA",
+        "alias": "csa",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Cuban",
+        "alias": "cuban",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Cucina campana",
+        "alias": "cucinacampana",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Cultural Center",
+        "alias": "culturalcenter",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Cupcakes",
+        "alias": "cupcakes",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Currency Exchange",
+        "alias": "currencyexchange",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Curry Sausage",
+        "alias": "currysausage",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Custom Cakes",
+        "alias": "customcakes",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Customized Merchandise",
+        "alias": "custommerchandise",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Customs Brokers",
+        "alias": "customsbrokers",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Cycling Classes",
+        "alias": "cyclingclasses",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Cypriot",
+        "alias": "cypriot",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Czech",
+        "alias": "czech",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Czech/Slovakian",
+        "alias": "czechslovakian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Dagashi",
+        "alias": "dagashi",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Damage Restoration",
+        "alias": "damagerestoration",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Dance Schools",
+        "alias": "dance_schools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Dance Clubs",
+        "alias": "danceclubs",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Dance Restaurants",
+        "alias": "dancerestaurants",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Dance Studios",
+        "alias": "dancestudio",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Dance Wear",
+        "alias": "dancewear",
+        "parent_alias": "sportswear"
+    },
+    {
+        "title": "Danish",
+        "alias": "danish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Dart Arenas",
+        "alias": "dartarenas",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Data Recovery",
+        "alias": "datarecovery",
+        "parent_alias": "itservices"
+    },
+    {
+        "title": "Day Camps",
+        "alias": "daycamps",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Debt Relief Services",
+        "alias": "debtrelief",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Decks & Railing",
+        "alias": "decksrailing",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Delicatessen",
+        "alias": "delicatessen",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Delis",
+        "alias": "delis",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Demolition Services",
+        "alias": "demolitionservices",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Storefront Clinics",
+        "alias": "dentalhygeiniststorefront",
+        "parent_alias": "dentalhygienists"
+    },
+    {
+        "title": "Dental Hygienists",
+        "alias": "dentalhygienists",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Mobile Clinics",
+        "alias": "dentalhygienistsmobile",
+        "parent_alias": "dentalhygienists"
+    },
+    {
+        "title": "Dentists",
+        "alias": "dentists",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Departments of Motor Vehicles",
+        "alias": "departmentsofmotorvehicles",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Department Stores",
+        "alias": "deptstores",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Dermatologists",
+        "alias": "dermatology",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Desserts",
+        "alias": "desserts",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Diagnostic Imaging",
+        "alias": "diagnosticimaging",
+        "parent_alias": "diagnosticservices"
+    },
+    {
+        "title": "Diagnostic Services",
+        "alias": "diagnosticservices",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Dialysis Clinics",
+        "alias": "dialysisclinics",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Diamond Buyers",
+        "alias": "diamondbuyers",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Dietitians",
+        "alias": "dietitians",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Digitizing Services",
+        "alias": "digitizingservices",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Dim Sum",
+        "alias": "dimsum",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Diners",
+        "alias": "diners",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Dinner Theater",
+        "alias": "dinnertheater",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Disability Law",
+        "alias": "disabilitylaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Disc Golf",
+        "alias": "discgolf",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Discount Store",
+        "alias": "discountstore",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Distilleries",
+        "alias": "distilleries",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Dive Bars",
+        "alias": "divebars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Dive Shops",
+        "alias": "diveshops",
+        "parent_alias": "sportgoods"
+    },
+    {
+        "title": "Diving",
+        "alias": "diving",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Divorce & Family Law",
+        "alias": "divorce",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "DIY Auto Shop",
+        "alias": "diyautoshop",
+        "parent_alias": "autorepair"
+    },
+    {
+        "title": "Do-It-Yourself Food",
+        "alias": "diyfood",
+        "parent_alias": "food"
+    },
+    {
+        "title": "DJs",
+        "alias": "djs",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Dog Parks",
+        "alias": "dog_parks",
+        "parent_alias": "parks"
+    },
+    {
+        "title": "Dog Walkers",
+        "alias": "dogwalkers",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Dolmus Station",
+        "alias": "dolmusstation",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Dominican",
+        "alias": "dominican",
+        "parent_alias": "caribbean"
+    },
+    {
+        "title": "Donairs",
+        "alias": "donairs",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Donation Center",
+        "alias": "donationcenter",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Donburi",
+        "alias": "donburi",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Donuts",
+        "alias": "donuts",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Door Sales/Installation",
+        "alias": "doorsales",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Doulas",
+        "alias": "doulas",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Drama Schools",
+        "alias": "dramaschools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Dried Fruit",
+        "alias": "driedfruit",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Drive-In Theater",
+        "alias": "driveintheater",
+        "parent_alias": "movietheaters"
+    },
+    {
+        "title": "Drive-Thru Bars",
+        "alias": "drivethrubars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Driving Schools",
+        "alias": "driving_schools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Drones",
+        "alias": "drones",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Drugstores",
+        "alias": "drugstores",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Dry Cleaning",
+        "alias": "dryclean",
+        "parent_alias": "laundryservices"
+    },
+    {
+        "title": "Dry Cleaning & Laundry",
+        "alias": "drycleaninglaundry",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Drywall Installation & Repair",
+        "alias": "drywall",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "DUI Law",
+        "alias": "duilawyers",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "DUI Schools",
+        "alias": "duischools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Dumplings",
+        "alias": "dumplings",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Dumpster Rental",
+        "alias": "dumpsterrental",
+        "parent_alias": "junkremovalandhauling"
+    },
+    {
+        "title": "Duplication Services",
+        "alias": "duplicationservices",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Duty-Free Shops",
+        "alias": "dutyfreeshops",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Ear Nose & Throat",
+        "alias": "earnosethroat",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Eastern European",
+        "alias": "eastern_european",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Eastern German",
+        "alias": "easterngerman",
+        "parent_alias": "german"
+    },
+    {
+        "title": "Eastern Mexican",
+        "alias": "easternmexican",
+        "parent_alias": "mexican"
+    },
+    {
+        "title": "Eatertainment",
+        "alias": "eatertainment",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Editorial Services",
+        "alias": "editorialservices",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Education",
+        "alias": "education",
+        "parent_alias": ""
+    },
+    {
+        "title": "Educational Services",
+        "alias": "educationservices",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Egyptian",
+        "alias": "egyptian",
+        "parent_alias": "mideastern"
+    },
+    {
+        "title": "Elder Care Planning",
+        "alias": "eldercareplanning",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Elder Law",
+        "alias": "elderlaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Electricians",
+        "alias": "electricians",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Electricity Suppliers",
+        "alias": "electricitysuppliers",
+        "parent_alias": "utilities"
+    },
+    {
+        "title": "Electronics",
+        "alias": "electronics",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Electronics Repair",
+        "alias": "electronicsrepair",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Elementary Schools",
+        "alias": "elementaryschools",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Elevator Services",
+        "alias": "elevatorservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Parent Cafes",
+        "alias": "eltern_cafes",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Embassy",
+        "alias": "embassy",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Embroidery & Crochet",
+        "alias": "embroideryandcrochet",
+        "parent_alias": "artsandcrafts"
+    },
+    {
+        "title": "Emergency Medicine",
+        "alias": "emergencymedicine",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Emergency Pet Hospital",
+        "alias": "emergencypethospital",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Emergency Rooms",
+        "alias": "emergencyrooms",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Emilian",
+        "alias": "emilian",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Empanadas",
+        "alias": "empanadas",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Employment Agencies",
+        "alias": "employmentagencies",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Employment Law",
+        "alias": "employmentlawyers",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "EMS Training",
+        "alias": "emstraining",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Endocrinologists",
+        "alias": "endocrinologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Endodontists",
+        "alias": "endodontists",
+        "parent_alias": "dentists"
+    },
+    {
+        "title": "Engraving",
+        "alias": "engraving",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Entertainment Law",
+        "alias": "entertainmentlaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Environmental Abatement",
+        "alias": "enviroabatement",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Environmental Testing",
+        "alias": "environmentaltesting",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Eritrean",
+        "alias": "eritrean",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Erotic Massage",
+        "alias": "eroticmassage",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Escape Games",
+        "alias": "escapegames",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Estate Liquidation",
+        "alias": "estateliquidation",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Real Estate Photography",
+        "alias": "estatephotography",
+        "parent_alias": "realestatesvcs"
+    },
+    {
+        "title": "Estate Planning Law",
+        "alias": "estateplanning",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Estheticians",
+        "alias": "estheticians",
+        "parent_alias": "skincare"
+    },
+    {
+        "title": "Ethical Grocery",
+        "alias": "ethicgrocery",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Ethiopian",
+        "alias": "ethiopian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Ethnic Grocery",
+        "alias": "ethnicgrocery",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Ethnic Food",
+        "alias": "ethnicmarkets",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "EV Charging Stations",
+        "alias": "evchargingstations",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Event Photography",
+        "alias": "eventphotography",
+        "parent_alias": "photographers"
+    },
+    {
+        "title": "Party & Event Planning",
+        "alias": "eventplanning",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Event Planning & Services",
+        "alias": "eventservices",
+        "parent_alias": ""
+    },
+    {
+        "title": "Excavation Services",
+        "alias": "excavationservices",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Experiences",
+        "alias": "experiences",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Eyebrow Services",
+        "alias": "eyebrowservices",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Eyelash Service",
+        "alias": "eyelashservice",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Fabric Stores",
+        "alias": "fabricstores",
+        "parent_alias": "artsandcrafts"
+    },
+    {
+        "title": "Face Painting",
+        "alias": "facepainting",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Fado Houses",
+        "alias": "fado_houses",
+        "parent_alias": "portuguese"
+    },
+    {
+        "title": "Faith-based Crisis Pregnancy Centers",
+        "alias": "faithbasedcpc",
+        "parent_alias": "crisispregnancycenters"
+    },
+    {
+        "title": "Falafel",
+        "alias": "falafel",
+        "parent_alias": "mediterranean"
+    },
+    {
+        "title": "Family Practice",
+        "alias": "familydr",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Farm Equipment Repair",
+        "alias": "farmequipmentrepair",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Farmers Market",
+        "alias": "farmersmarket",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Farming Equipment",
+        "alias": "farmingequipment",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Farms",
+        "alias": "farms",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Farriers",
+        "alias": "farriers",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Fashion",
+        "alias": "fashion",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Fasil Music",
+        "alias": "fasil",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Fences & Gates",
+        "alias": "fencesgates",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Fencing Clubs",
+        "alias": "fencing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Feng Shui",
+        "alias": "fengshui",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Ferries",
+        "alias": "ferries",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Fertility",
+        "alias": "fertility",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Festivals",
+        "alias": "festivals",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Filipino",
+        "alias": "filipino",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Financial Advising",
+        "alias": "financialadvising",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Financial Services",
+        "alias": "financialservices",
+        "parent_alias": ""
+    },
+    {
+        "title": "Fingerprinting",
+        "alias": "fingerprinting",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Firearm Training",
+        "alias": "firearmtraining",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Fire Departments",
+        "alias": "firedepartments",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Fireplace Services",
+        "alias": "fireplace",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Fire Protection Services",
+        "alias": "fireprotection",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Firewood",
+        "alias": "firewood",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Fireworks",
+        "alias": "fireworks",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "First Aid Classes",
+        "alias": "firstaidclasses",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Fischbroetchen",
+        "alias": "fischbroetchen",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Fishing",
+        "alias": "fishing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Fishmonger",
+        "alias": "fishmonger",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Fish & Chips",
+        "alias": "fishnchips",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Fitness & Instruction",
+        "alias": "fitness",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Fitness/Exercise Equipment",
+        "alias": "fitnessequipment",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Flatbread",
+        "alias": "flatbread",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Flea Markets",
+        "alias": "fleamarkets",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Flemish",
+        "alias": "flemish",
+        "parent_alias": "belgian"
+    },
+    {
+        "title": "Flight Instruction",
+        "alias": "flightinstruction",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Float Spa",
+        "alias": "floatspa",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Flooring",
+        "alias": "flooring",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Floral Designers",
+        "alias": "floraldesigners",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Florists",
+        "alias": "florists",
+        "parent_alias": "flowers"
+    },
+    {
+        "title": "Flowers & Gifts",
+        "alias": "flowers",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Flowers",
+        "alias": "flowersonly",
+        "parent_alias": "flowers"
+    },
+    {
+        "title": "Flyboarding",
+        "alias": "flyboarding",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Fondue",
+        "alias": "fondue",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Food",
+        "alias": "food",
+        "parent_alias": ""
+    },
+    {
+        "title": "Food Court",
+        "alias": "food_court",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Food Banks",
+        "alias": "foodbanks",
+        "parent_alias": "nonprofit"
+    },
+    {
+        "title": "Food Delivery Services",
+        "alias": "fooddeliveryservices",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Food Safety Training",
+        "alias": "foodsafety",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Food Stands",
+        "alias": "foodstands",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Food Tours",
+        "alias": "foodtours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Food Trucks",
+        "alias": "foodtrucks",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Soccer",
+        "alias": "football",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Foot Care",
+        "alias": "footcare",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Forestry",
+        "alias": "forestry",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Formal Wear",
+        "alias": "formalwear",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Foundation Repair",
+        "alias": "foundationrepair",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Framing",
+        "alias": "framing",
+        "parent_alias": "artsandcrafts"
+    },
+    {
+        "title": "Franconian",
+        "alias": "franconian",
+        "parent_alias": "german"
+    },
+    {
+        "title": "Free Diving",
+        "alias": "freediving",
+        "parent_alias": "diving"
+    },
+    {
+        "title": "Freiduria",
+        "alias": "freiduria",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "French",
+        "alias": "french",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Friterie",
+        "alias": "friterie",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Friulan",
+        "alias": "friulan",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Frozen Food",
+        "alias": "frozenfood",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Fuel Docks",
+        "alias": "fueldocks",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Funeral Services & Cemeteries",
+        "alias": "funeralservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Fun Fair",
+        "alias": "funfair",
+        "parent_alias": "festivals"
+    },
+    {
+        "title": "Fur Clothing",
+        "alias": "furclothing",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Furniture Stores",
+        "alias": "furniture",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Furniture Assembly",
+        "alias": "furnitureassembly",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Furniture Repair",
+        "alias": "furniturerepair",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Fuzhou",
+        "alias": "fuzhou",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Galician",
+        "alias": "galician",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Art Galleries",
+        "alias": "galleries",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Game Meat",
+        "alias": "gamemeat",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Game Truck Rental",
+        "alias": "gametruckrental",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Garage Door Services",
+        "alias": "garage_door_services",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Gardeners",
+        "alias": "gardeners",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Nurseries & Gardening",
+        "alias": "gardening",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Botanical Gardens",
+        "alias": "gardens",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Gas Stations",
+        "alias": "gasstations",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Gastroenterologist",
+        "alias": "gastroenterologist",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Gastropubs",
+        "alias": "gastropubs",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Gay Bars",
+        "alias": "gaybars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Gelato",
+        "alias": "gelato",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Gemstones & Minerals",
+        "alias": "gemstonesandminerals",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "General Litigation",
+        "alias": "general_litigation",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "General Dentistry",
+        "alias": "generaldentistry",
+        "parent_alias": "dentists"
+    },
+    {
+        "title": "General Festivals",
+        "alias": "generalfestivals",
+        "parent_alias": "festivals"
+    },
+    {
+        "title": "Generator Installation/Repair",
+        "alias": "generatorinstallrepair",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Geneticists",
+        "alias": "geneticists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Georgian",
+        "alias": "georgian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "German",
+        "alias": "german",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Gerontologists",
+        "alias": "gerontologist",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Gestorias",
+        "alias": "gestorias",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Giblets",
+        "alias": "giblets",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Gift Shops",
+        "alias": "giftshops",
+        "parent_alias": "flowers"
+    },
+    {
+        "title": "Glass & Mirrors",
+        "alias": "glassandmirrors",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Glass Blowing",
+        "alias": "glassblowing",
+        "parent_alias": "artclasses"
+    },
+    {
+        "title": "Gliding",
+        "alias": "gliding",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Mulled Wine",
+        "alias": "gluhwein",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Gluten-Free",
+        "alias": "gluten_free",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Go Karts",
+        "alias": "gokarts",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Gold Buyers",
+        "alias": "goldbuyers",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Golf",
+        "alias": "golf",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Golf Cart Dealers",
+        "alias": "golfcartdealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Golf Cart Rentals",
+        "alias": "golfcartrentals",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Golf Equipment",
+        "alias": "golfequipment",
+        "parent_alias": "sportgoods"
+    },
+    {
+        "title": "Golf Lessons",
+        "alias": "golflessons",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Golf Equipment Shops",
+        "alias": "golfshops",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Specialty Food",
+        "alias": "gourmet",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Gozleme",
+        "alias": "gozleme",
+        "parent_alias": "turkish"
+    },
+    {
+        "title": "Graphic Design",
+        "alias": "graphicdesign",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Greek",
+        "alias": "greek",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Grilling Equipment",
+        "alias": "grillingequipment",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Grill Services",
+        "alias": "grillservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Grocery",
+        "alias": "grocery",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Pet Groomers",
+        "alias": "groomer",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Grout Services",
+        "alias": "groutservices",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Guamanian",
+        "alias": "guamanian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Guest Houses",
+        "alias": "guesthouses",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Guitar Stores",
+        "alias": "guitarstores",
+        "parent_alias": "musicinstrumentservices"
+    },
+    {
+        "title": "Gun/Rifle Ranges",
+        "alias": "gun_ranges",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Guns & Ammo",
+        "alias": "guns_and_ammo",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Gunsmith",
+        "alias": "gunsmith",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Gutter Services",
+        "alias": "gutterservices",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Gymnastics",
+        "alias": "gymnastics",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Gyms",
+        "alias": "gyms",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Gyudon",
+        "alias": "gyudon",
+        "parent_alias": "donburi"
+    },
+    {
+        "title": "Habilitative Services",
+        "alias": "habilitativeservices",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Hainan",
+        "alias": "hainan",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Hair Salons",
+        "alias": "hair",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Hair Extensions",
+        "alias": "hair_extensions",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Hair Loss Centers",
+        "alias": "hairloss",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Hair Removal",
+        "alias": "hairremoval",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Hair Stylists",
+        "alias": "hairstylists",
+        "parent_alias": "hair"
+    },
+    {
+        "title": "Haitian",
+        "alias": "haitian",
+        "parent_alias": "caribbean"
+    },
+    {
+        "title": "Hakka",
+        "alias": "hakka",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Halal",
+        "alias": "halal",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Halfway Houses",
+        "alias": "halfwayhouses",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Halotherapy",
+        "alias": "halotherapy",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Handball",
+        "alias": "handball",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Hand Rolls",
+        "alias": "handrolls",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Handyman",
+        "alias": "handyman",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Hang Gliding",
+        "alias": "hanggliding",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Hardware Stores",
+        "alias": "hardware",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Hats",
+        "alias": "hats",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Haunted Houses",
+        "alias": "hauntedhouses",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Hawaiian",
+        "alias": "hawaiian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Hawker Centre",
+        "alias": "hawkercentre",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Hazardous Waste Disposal",
+        "alias": "hazardouswastedisposal",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Head Shops",
+        "alias": "headshops",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Health & Medical",
+        "alias": "health",
+        "parent_alias": ""
+    },
+    {
+        "title": "Health Coach",
+        "alias": "healthcoach",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Health Insurance Offices",
+        "alias": "healthinsurance",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Health Markets",
+        "alias": "healthmarkets",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Health Retreats",
+        "alias": "healthretreats",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Trainers",
+        "alias": "healthtrainers",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Hearing Aids",
+        "alias": "hearing_aids",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Hearing Aid Providers",
+        "alias": "hearingaidproviders",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Henghwa",
+        "alias": "henghwa",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Henna Artists",
+        "alias": "hennaartists",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Hepatologists",
+        "alias": "hepatologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Herbal Shops",
+        "alias": "herbalshops",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Herbs & Spices",
+        "alias": "herbsandspices",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Hessian",
+        "alias": "hessian",
+        "parent_alias": "german"
+    },
+    {
+        "title": "Heuriger",
+        "alias": "heuriger",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "High Fidelity Audio Equipment",
+        "alias": "hifi",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Middle Schools & High Schools",
+        "alias": "highschools",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Hiking",
+        "alias": "hiking",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Himalayan/Nepalese",
+        "alias": "himalayan",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Hindu Temples",
+        "alias": "hindu_temples",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Historical Tours",
+        "alias": "historicaltours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Hong Kong Style Cafe",
+        "alias": "hkcafe",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Hobby Shops",
+        "alias": "hobbyshops",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Hockey Equipment",
+        "alias": "hockeyequipment",
+        "parent_alias": "sportgoods"
+    },
+    {
+        "title": "Hokkien",
+        "alias": "hokkien",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Holiday Decorations",
+        "alias": "holidaydecorations",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Home Inspectors",
+        "alias": "home_inspectors",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Home Organization",
+        "alias": "home_organization",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Home & Garden",
+        "alias": "homeandgarden",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Appliances & Repair",
+        "alias": "homeappliancerepair",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Home Automation",
+        "alias": "homeautomation",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Home Cleaning",
+        "alias": "homecleaning",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Home Decor",
+        "alias": "homedecor",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Home Developers",
+        "alias": "homedevelopers",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Home Energy Auditors",
+        "alias": "homeenergyauditors",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Home Health Care",
+        "alias": "homehealthcare",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Home & Rental Insurance",
+        "alias": "homeinsurance",
+        "parent_alias": "insurance"
+    },
+    {
+        "title": "Homeless Shelters",
+        "alias": "homelessshelters",
+        "parent_alias": "nonprofit"
+    },
+    {
+        "title": "Homemade Food",
+        "alias": "homemadefood",
+        "parent_alias": "turkish"
+    },
+    {
+        "title": "Home Network Installation",
+        "alias": "homenetworkinstall",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Homeopathic",
+        "alias": "homeopathic",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Homeowner Association",
+        "alias": "homeownerassociation",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Home Services",
+        "alias": "homeservices",
+        "parent_alias": ""
+    },
+    {
+        "title": "Home Staging",
+        "alias": "homestaging",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Home Theatre Installation",
+        "alias": "hometheatreinstallation",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Home Window Tinting",
+        "alias": "homewindowtinting",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Honduran",
+        "alias": "honduran",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Honey",
+        "alias": "honey",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Hookah Bars",
+        "alias": "hookah_bars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Horse Boarding",
+        "alias": "horse_boarding",
+        "parent_alias": "pets"
+    },
+    {
+        "title": "Horseback Riding",
+        "alias": "horsebackriding",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Horse Equipment Shops",
+        "alias": "horsequipment",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Horse Racing",
+        "alias": "horseracing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Horumon",
+        "alias": "horumon",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Hospice",
+        "alias": "hospice",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Hospitalists",
+        "alias": "hospitalists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Hospitals",
+        "alias": "hospitals",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Hostels",
+        "alias": "hostels",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Hot Air Balloons",
+        "alias": "hot_air_balloons",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Hot Dogs",
+        "alias": "hotdog",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Fast Food",
+        "alias": "hotdogs",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Hotel bar",
+        "alias": "hotel_bar",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Hotels",
+        "alias": "hotels",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Hotels & Travel",
+        "alias": "hotelstravel",
+        "parent_alias": ""
+    },
+    {
+        "title": "Hot Pot",
+        "alias": "hotpot",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Hot Springs",
+        "alias": "hotsprings",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Hot Tub & Pool",
+        "alias": "hottubandpool",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "House Sitters",
+        "alias": "housesitters",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Housing Cooperatives",
+        "alias": "housingcooperatives",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Hunan",
+        "alias": "hunan",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Hungarian",
+        "alias": "hungarian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Hunting & Fishing Supplies",
+        "alias": "huntingfishingsupplies",
+        "parent_alias": "sportgoods"
+    },
+    {
+        "title": "Heating & Air Conditioning/HVAC",
+        "alias": "hvac",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Hybrid Car Repair",
+        "alias": "hybridcarrepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Hydro-jetting",
+        "alias": "hydrojetting",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Hydroponics",
+        "alias": "hydroponics",
+        "parent_alias": "gardening"
+    },
+    {
+        "title": "Hydrotherapy",
+        "alias": "hydrotherapy",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Hypnosis/Hypnotherapy",
+        "alias": "hypnosis",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Iberian",
+        "alias": "iberian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Ice Cream & Frozen Yogurt",
+        "alias": "icecream",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Ice Delivery",
+        "alias": "icedelivery",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Immigration Law",
+        "alias": "immigrationlawyers",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Immunodermatologists",
+        "alias": "immunodermatologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Imported Food",
+        "alias": "importedfood",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Indonesian",
+        "alias": "indonesian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Indoor Playcentre",
+        "alias": "indoor_playcenter",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Indoor Landscaping",
+        "alias": "indoorlandscaping",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Indian",
+        "alias": "indpak",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Infectious Disease Specialists",
+        "alias": "infectiousdisease",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Installment Loans",
+        "alias": "installmentloans",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Insulation Installation",
+        "alias": "insulationinstallation",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Insurance",
+        "alias": "insurance",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Interior Design",
+        "alias": "interiordesign",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Interlock Systems",
+        "alias": "interlocksystems",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Internal Medicine",
+        "alias": "internalmed",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "International",
+        "alias": "international",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Internet Booths & Calling Centers",
+        "alias": "internetbooth",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Internet Cafes",
+        "alias": "internetcafe",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Interval Training Gyms",
+        "alias": "intervaltraininggyms",
+        "parent_alias": "gyms"
+    },
+    {
+        "title": "International Grocery",
+        "alias": "intlgrocery",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Investing",
+        "alias": "investing",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "IP & Internet Law",
+        "alias": "iplaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Irish",
+        "alias": "irish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Irish Pub",
+        "alias": "irish_pubs",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Irrigation",
+        "alias": "irrigation",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Island Pub",
+        "alias": "island_pub",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Internet Service Providers",
+        "alias": "isps",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Israeli",
+        "alias": "israeli",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Italian",
+        "alias": "italian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "IT Services & Computer Repair",
+        "alias": "itservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "IV Hydration",
+        "alias": "ivhydration",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Izakaya",
+        "alias": "izakaya",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Jails & Prisons",
+        "alias": "jailsandprisons",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Jaliscan",
+        "alias": "jaliscan",
+        "parent_alias": "mexican"
+    },
+    {
+        "title": "Japanese Curry",
+        "alias": "japacurry",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Japanese",
+        "alias": "japanese",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Jazz & Blues",
+        "alias": "jazzandblues",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Jet Skis",
+        "alias": "jetskis",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Jewelry",
+        "alias": "jewelry",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Jewelry Repair",
+        "alias": "jewelryrepair",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Jewish",
+        "alias": "jewish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Japanese Sweets",
+        "alias": "jpsweets",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Juice Bars & Smoothies",
+        "alias": "juicebars",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Junk Removal & Hauling",
+        "alias": "junkremovalandhauling",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Junkyards",
+        "alias": "junkyards",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Kaiseki",
+        "alias": "kaiseki",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Karaoke",
+        "alias": "karaoke",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Karaoke Rental",
+        "alias": "karaokerental",
+        "parent_alias": "partyequipmentrentals"
+    },
+    {
+        "title": "Karate",
+        "alias": "karate",
+        "parent_alias": "martialarts"
+    },
+    {
+        "title": "Kebab",
+        "alias": "kebab",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Kickboxing",
+        "alias": "kickboxing",
+        "parent_alias": "martialarts"
+    },
+    {
+        "title": "Kids Activities",
+        "alias": "kids_activities",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Kids Hair Salons",
+        "alias": "kidshairsalons",
+        "parent_alias": "hair"
+    },
+    {
+        "title": "Kimonos",
+        "alias": "kimonos",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Kiosk",
+        "alias": "kiosk",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Kitchen & Bath",
+        "alias": "kitchenandbath",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Kitchen Incubators",
+        "alias": "kitchenincubators",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Kitchen Supplies",
+        "alias": "kitchensupplies",
+        "parent_alias": "kitchenandbath"
+    },
+    {
+        "title": "Kiteboarding",
+        "alias": "kiteboarding",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Knife Sharpening",
+        "alias": "knifesharpening",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Knitting Supplies",
+        "alias": "knittingsupplies",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Kombucha",
+        "alias": "kombucha",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Kopitiam",
+        "alias": "kopitiam",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Korean",
+        "alias": "korean",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Kosher",
+        "alias": "kosher",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Kurdish",
+        "alias": "kurdish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Kushikatsu",
+        "alias": "kushikatsu",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Laboratory Testing",
+        "alias": "laboratorytesting",
+        "parent_alias": "diagnosticservices"
+    },
+    {
+        "title": "Lactation Services",
+        "alias": "lactationservices",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Lahmacun",
+        "alias": "lahmacun",
+        "parent_alias": "turkish"
+    },
+    {
+        "title": "Lakes",
+        "alias": "lakes",
+        "parent_alias": "active"
+    },
+    {
+        "title": "LAN Centers",
+        "alias": "lancenters",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Landmarks & Historical Buildings",
+        "alias": "landmarks",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Landscape Architects or Designers",
+        "alias": "landscapearchitects",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Landscaping",
+        "alias": "landscaping",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Land Surveying",
+        "alias": "landsurveying",
+        "parent_alias": "realestatesvcs"
+    },
+    {
+        "title": "Language Schools",
+        "alias": "language_schools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Laos",
+        "alias": "laos",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Laotian",
+        "alias": "laotian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Laser Hair Removal",
+        "alias": "laser_hair_removal",
+        "parent_alias": "hairremoval"
+    },
+    {
+        "title": "Laser Eye Surgery/Lasik",
+        "alias": "laserlasikeyes",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Laser Tag",
+        "alias": "lasertag",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Latin American",
+        "alias": "latin",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Laundromat",
+        "alias": "laundromat",
+        "parent_alias": "laundryservices"
+    },
+    {
+        "title": "Laundry Services",
+        "alias": "laundryservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Lawn Bowling",
+        "alias": "lawn_bowling",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Lawn Services",
+        "alias": "lawnservices",
+        "parent_alias": "landscaping"
+    },
+    {
+        "title": "Lawyers",
+        "alias": "lawyers",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Leather Goods",
+        "alias": "leather",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Lebanese",
+        "alias": "lebanese",
+        "parent_alias": "mideastern"
+    },
+    {
+        "title": "Legal Services",
+        "alias": "legalservices",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Leisure Centers",
+        "alias": "leisure_centers",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Libraries",
+        "alias": "libraries",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Lice Services",
+        "alias": "liceservices",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Life Coach",
+        "alias": "lifecoach",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Life Insurance",
+        "alias": "lifeinsurance",
+        "parent_alias": "insurance"
+    },
+    {
+        "title": "Lighting Fixtures & Equipment",
+        "alias": "lighting",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Lighting Stores",
+        "alias": "lightingstores",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Ligurian",
+        "alias": "ligurian",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Limos",
+        "alias": "limos",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Linens",
+        "alias": "linens",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Lingerie",
+        "alias": "lingerie",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Livestock Feed & Supply",
+        "alias": "livestocksupply",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Local Fish Stores",
+        "alias": "localfishstores",
+        "parent_alias": "petstore"
+    },
+    {
+        "title": "Local Flavor",
+        "alias": "localflavor",
+        "parent_alias": ""
+    },
+    {
+        "title": "Local Services",
+        "alias": "localservices",
+        "parent_alias": ""
+    },
+    {
+        "title": "Keys & Locksmiths",
+        "alias": "locksmiths",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Lounges",
+        "alias": "lounges",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Luggage",
+        "alias": "luggage",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Luggage Storage",
+        "alias": "luggagestorage",
+        "parent_alias": "travelservices"
+    },
+    {
+        "title": "Lumbard",
+        "alias": "lumbard",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Lyonnais",
+        "alias": "lyonnais",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Macarons",
+        "alias": "macarons",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Machine & Tool Rental",
+        "alias": "machinerental",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Machine Shops",
+        "alias": "machineshops",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Madeira",
+        "alias": "madeira",
+        "parent_alias": "portuguese"
+    },
+    {
+        "title": "Magicians",
+        "alias": "magicians",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Newspapers & Magazines",
+        "alias": "mags",
+        "parent_alias": "media"
+    },
+    {
+        "title": "Mah Jong Halls",
+        "alias": "mahjong",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Mailbox Centers",
+        "alias": "mailboxcenters",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Makerspaces",
+        "alias": "makerspaces",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Makeup Artists",
+        "alias": "makeupartists",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Malaysian",
+        "alias": "malaysian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Mamak",
+        "alias": "mamak",
+        "parent_alias": "malaysian"
+    },
+    {
+        "title": "Marching Bands",
+        "alias": "marchingbands",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Marinas",
+        "alias": "marinas",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Marketing",
+        "alias": "marketing",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Fruits & Veggies",
+        "alias": "markets",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Market Stalls",
+        "alias": "marketstalls",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Martial Arts",
+        "alias": "martialarts",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Masonry/Concrete",
+        "alias": "masonry_concrete",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Massage",
+        "alias": "massage",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Massage Schools",
+        "alias": "massage_schools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Massage Therapy",
+        "alias": "massage_therapy",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Mass Media",
+        "alias": "massmedia",
+        "parent_alias": ""
+    },
+    {
+        "title": "Matchmakers",
+        "alias": "matchmakers",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Materiale elettrico",
+        "alias": "materialeelettrico",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Maternity Wear",
+        "alias": "maternity",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Mattresses",
+        "alias": "mattresses",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Mauritius",
+        "alias": "mauritius",
+        "parent_alias": "french"
+    },
+    {
+        "title": "Meaderies",
+        "alias": "meaderies",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Meatballs",
+        "alias": "meatballs",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Meat Shops",
+        "alias": "meats",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Medical Centers",
+        "alias": "medcenters",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Books, Mags, Music & Video",
+        "alias": "media",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Mediators",
+        "alias": "mediators",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Medical Foot Care",
+        "alias": "medicalfoot",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Medical Law",
+        "alias": "medicallaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Medical Spas",
+        "alias": "medicalspa",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Medical Supplies",
+        "alias": "medicalsupplies",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Medical Transportation",
+        "alias": "medicaltransportation",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Meditation Centers",
+        "alias": "meditationcenters",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Mediterranean",
+        "alias": "mediterranean",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Memory Care",
+        "alias": "memorycare",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Men's Clothing",
+        "alias": "menscloth",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Men's Hair Salons",
+        "alias": "menshair",
+        "parent_alias": "hair"
+    },
+    {
+        "title": "Metal Detector Services",
+        "alias": "metaldetectorservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Metal Fabricators",
+        "alias": "metalfabricators",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Metro Stations",
+        "alias": "metrostations",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Mexican",
+        "alias": "mexican",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Middle Eastern",
+        "alias": "mideastern",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Midwives",
+        "alias": "midwives",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Military Surplus",
+        "alias": "militarysurplus",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Milk Bars",
+        "alias": "milkbars",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Milkshake Bars",
+        "alias": "milkshakebars",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Minho",
+        "alias": "minho",
+        "parent_alias": "portuguese"
+    },
+    {
+        "title": "Mini Golf",
+        "alias": "mini_golf",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Misting System Services",
+        "alias": "mistingsystemservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Mobile Home Repair",
+        "alias": "mobile_home_repair",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Mobile Dent Repair",
+        "alias": "mobiledentrepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Mobile Home Dealers",
+        "alias": "mobilehomes",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Mobile Home Parks",
+        "alias": "mobileparks",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Mobile Phone Repair",
+        "alias": "mobilephonerepair",
+        "parent_alias": "itservices"
+    },
+    {
+        "title": "Mobile Phones",
+        "alias": "mobilephones",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Mobility Equipment Sales & Services",
+        "alias": "mobilityequipment",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Modern Australian",
+        "alias": "modern_australian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Modern European",
+        "alias": "modern_european",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Mohels",
+        "alias": "mohels",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Mongolian",
+        "alias": "mongolian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Montessori Schools",
+        "alias": "montessori",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Moroccan",
+        "alias": "moroccan",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Mortgage Brokers",
+        "alias": "mortgagebrokers",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Mortgage Lenders",
+        "alias": "mortgagelenders",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Mortuary Services",
+        "alias": "mortuaryservices",
+        "parent_alias": "funeralservices"
+    },
+    {
+        "title": "Mosques",
+        "alias": "mosques",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Motorsport Vehicle Dealers",
+        "alias": "motodealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Motorcycle Rental",
+        "alias": "motorcycle_rental",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Motorcycle Dealers",
+        "alias": "motorcycledealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Motorcycle Parts & Supplies",
+        "alias": "motorcyclepartsandsupplies",
+        "parent_alias": "autopartssupplies"
+    },
+    {
+        "title": "Motorcycle Repair",
+        "alias": "motorcyclerepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Motorcycle Gear",
+        "alias": "motorcyclinggear",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Motorsport Vehicle Repairs",
+        "alias": "motorepairs",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Mountain Biking",
+        "alias": "mountainbiking",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Mountain Huts",
+        "alias": "mountainhuts",
+        "parent_alias": "hotels"
+    },
+    {
+        "title": "Movers",
+        "alias": "movers",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Cinema",
+        "alias": "movietheaters",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Muay Thai",
+        "alias": "muaythai",
+        "parent_alias": "martialarts"
+    },
+    {
+        "title": "Municipality",
+        "alias": "municipality",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Museums",
+        "alias": "museums",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Musical Instruments & Teachers",
+        "alias": "musicalinstrumentsandteachers",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Musicians",
+        "alias": "musicians",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Musical Instrument Services",
+        "alias": "musicinstrumentservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Music Production Services",
+        "alias": "musicproduction",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Music Venues",
+        "alias": "musicvenues",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Music & DVDs",
+        "alias": "musicvideo",
+        "parent_alias": "media"
+    },
+    {
+        "title": "Mystics",
+        "alias": "mystics",
+        "parent_alias": "psychic_astrology"
+    },
+    {
+        "title": "Nail Technicians",
+        "alias": "nailtechnicians",
+        "parent_alias": "othersalons"
+    },
+    {
+        "title": "Nanny Services",
+        "alias": "nannys",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Napoletana",
+        "alias": "napoletana",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Nasi Lemak",
+        "alias": "nasilemak",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Natural Gas Suppliers",
+        "alias": "naturalgassuppliers",
+        "parent_alias": "utilities"
+    },
+    {
+        "title": "Naturopathic/Holistic",
+        "alias": "naturopathic",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Nephrologists",
+        "alias": "nephrologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Neurologist",
+        "alias": "neurologist",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Neuropathologists",
+        "alias": "neuropathologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Neurotologists",
+        "alias": "neurotologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "New American",
+        "alias": "newamerican",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Canadian (New)",
+        "alias": "newcanadian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "New Mexican Cuisine",
+        "alias": "newmexican",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "New Zealand",
+        "alias": "newzealand",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Nicaraguan",
+        "alias": "nicaraguan",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Nicoise",
+        "alias": "nicois",
+        "parent_alias": "french"
+    },
+    {
+        "title": "Night Food",
+        "alias": "nightfood",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Nightlife",
+        "alias": "nightlife",
+        "parent_alias": ""
+    },
+    {
+        "title": "Nikkei",
+        "alias": "nikkei",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Community Service/Non-Profit",
+        "alias": "nonprofit",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Noodles",
+        "alias": "noodles",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Norcinerie",
+        "alias": "norcinerie",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Northeastern Brazilian",
+        "alias": "northeasternbrazilian",
+        "parent_alias": "brazilian"
+    },
+    {
+        "title": "Northern Brazilian",
+        "alias": "northernbrazilian",
+        "parent_alias": "brazilian"
+    },
+    {
+        "title": "Northern German",
+        "alias": "northerngerman",
+        "parent_alias": "german"
+    },
+    {
+        "title": "Northern Mexican",
+        "alias": "northernmexican",
+        "parent_alias": "mexican"
+    },
+    {
+        "title": "Traditional Norwegian",
+        "alias": "norwegian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Notaries",
+        "alias": "notaries",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Nudist",
+        "alias": "nudist",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Nurse Practitioner",
+        "alias": "nursepractitioner",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Nursing Schools",
+        "alias": "nursingschools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Nutritionists",
+        "alias": "nutritionists",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Nyonya",
+        "alias": "nyonya",
+        "parent_alias": "malaysian"
+    },
+    {
+        "title": "Oaxacan",
+        "alias": "oaxacan",
+        "parent_alias": "mexican"
+    },
+    {
+        "title": "Obstetricians & Gynecologists",
+        "alias": "obgyn",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Observatories",
+        "alias": "observatories",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Occupational Therapy",
+        "alias": "occupationaltherapy",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Oden",
+        "alias": "oden",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Office Cleaning",
+        "alias": "officecleaning",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Office Equipment",
+        "alias": "officeequipment",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Officiants",
+        "alias": "officiants",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Oil Change Stations",
+        "alias": "oilchange",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Okinawan",
+        "alias": "okinawan",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Okonomiyaki",
+        "alias": "okonomiyaki",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Olive Oil",
+        "alias": "oliveoil",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Oncologist",
+        "alias": "oncologist",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Onigiri",
+        "alias": "onigiri",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Open Sandwiches",
+        "alias": "opensandwiches",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Opera & Ballet",
+        "alias": "opera",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Ophthalmologists",
+        "alias": "opthamalogists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Eyewear & Opticians",
+        "alias": "opticians",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Optometrists",
+        "alias": "optometrists",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Oral Surgeons",
+        "alias": "oralsurgeons",
+        "parent_alias": "dentists"
+    },
+    {
+        "title": "Organ & Tissue Donor Services",
+        "alias": "organdonorservices",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Organic Stores",
+        "alias": "organic_stores",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Oriental",
+        "alias": "oriental",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Orthodontists",
+        "alias": "orthodontists",
+        "parent_alias": "dentists"
+    },
+    {
+        "title": "Orthopedists",
+        "alias": "orthopedists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Orthotics",
+        "alias": "orthotics",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Osteopathic Physicians",
+        "alias": "osteopathicphysicians",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Osteopaths",
+        "alias": "osteopaths",
+        "parent_alias": "medcenters"
+    },
+    {
+        "title": "Nail Salons",
+        "alias": "othersalons",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Otologists",
+        "alias": "otologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Ottoman Cuisine",
+        "alias": "ottomancuisine",
+        "parent_alias": "turkish"
+    },
+    {
+        "title": "Outdoor Furniture Stores",
+        "alias": "outdoorfurniture",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Outdoor Gear",
+        "alias": "outdoorgear",
+        "parent_alias": "sportgoods"
+    },
+    {
+        "title": "Outdoor Movies",
+        "alias": "outdoormovies",
+        "parent_alias": "movietheaters"
+    },
+    {
+        "title": "Outdoor Power Equipment Services",
+        "alias": "outdoorpowerequipmentservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Outlet Stores",
+        "alias": "outlet_stores",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Oxygen Bars",
+        "alias": "oxygenbars",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Oyakodon",
+        "alias": "oyakodon",
+        "parent_alias": "donburi"
+    },
+    {
+        "title": "Pachinko",
+        "alias": "pachinko",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Packing Services",
+        "alias": "packingservices",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Packing Supplies",
+        "alias": "packingsupplies",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Paddleboarding",
+        "alias": "paddleboarding",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Pain Management",
+        "alias": "painmanagement",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Paint & Sip",
+        "alias": "paintandsip",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Paintball",
+        "alias": "paintball",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Painters",
+        "alias": "painters",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Paint Stores",
+        "alias": "paintstores",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Paint-Your-Own Pottery",
+        "alias": "paintyourownpottery",
+        "parent_alias": "artsandcrafts"
+    },
+    {
+        "title": "Pakistani",
+        "alias": "pakistani",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Palatine",
+        "alias": "palatine",
+        "parent_alias": "german"
+    },
+    {
+        "title": "Pan Asian",
+        "alias": "panasian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Pancakes",
+        "alias": "pancakes",
+        "parent_alias": "breakfast_brunch"
+    },
+    {
+        "title": "Panzerotti",
+        "alias": "panzerotti",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Paragliding",
+        "alias": "paragliding",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Parasailing",
+        "alias": "parasailing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Parenting Classes",
+        "alias": "parentingclasses",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Parking",
+        "alias": "parking",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Parklets",
+        "alias": "parklets",
+        "parent_alias": "localflavor"
+    },
+    {
+        "title": "Parks",
+        "alias": "parks",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Parma",
+        "alias": "parma",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Party Bike Rentals",
+        "alias": "partybikerentals",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Party Bus Rentals",
+        "alias": "partybusrentals",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Party Characters",
+        "alias": "partycharacters",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Party Equipment Rentals",
+        "alias": "partyequipmentrentals",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Party Supplies",
+        "alias": "partysupplies",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Passport & Visa Services",
+        "alias": "passportvisaservices",
+        "parent_alias": "travelservices"
+    },
+    {
+        "title": "Pasta Shops",
+        "alias": "pastashops",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Patent Law",
+        "alias": "patentlaw",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Pathologists",
+        "alias": "pathologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Patio Coverings",
+        "alias": "patiocoverings",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Pawn Shops",
+        "alias": "pawn",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Check Cashing/Pay-day Loans",
+        "alias": "paydayloans",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Payroll Services",
+        "alias": "payroll",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Pediatric Dentists",
+        "alias": "pediatric_dentists",
+        "parent_alias": "dentists"
+    },
+    {
+        "title": "Pediatricians",
+        "alias": "pediatricians",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Pedicabs",
+        "alias": "pedicabs",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Pekinese",
+        "alias": "pekinese",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Pensions",
+        "alias": "pensions",
+        "parent_alias": "hotels"
+    },
+    {
+        "title": "Perfume",
+        "alias": "perfume",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Periodontists",
+        "alias": "periodontists",
+        "parent_alias": "dentists"
+    },
+    {
+        "title": "Permanent Makeup",
+        "alias": "permanentmakeup",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Persian/Iranian",
+        "alias": "persian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Personal Injury Law",
+        "alias": "personal_injury",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Personal Shopping",
+        "alias": "personal_shopping",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Personal Assistants",
+        "alias": "personalassistants",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Personal Care Services",
+        "alias": "personalcare",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Personal Chefs",
+        "alias": "personalchefs",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Peruvian",
+        "alias": "peruvian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Pest Control",
+        "alias": "pest_control",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Pet Sitting",
+        "alias": "pet_sitting",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Pet Training",
+        "alias": "pet_training",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Pet Adoption",
+        "alias": "petadoption",
+        "parent_alias": "pets"
+    },
+    {
+        "title": "Pet Boarding",
+        "alias": "petboarding",
+        "parent_alias": "pet_sitting"
+    },
+    {
+        "title": "Pet Breeders",
+        "alias": "petbreeders",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Pet Cremation Services",
+        "alias": "petcremation",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Pet Hospice",
+        "alias": "pethospice",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Pet Insurance",
+        "alias": "petinsurance",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Pet Photography",
+        "alias": "petphotography",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Pets",
+        "alias": "pets",
+        "parent_alias": ""
+    },
+    {
+        "title": "Pet Services",
+        "alias": "petservices",
+        "parent_alias": "pets"
+    },
+    {
+        "title": "Pet Stores",
+        "alias": "petstore",
+        "parent_alias": "pets"
+    },
+    {
+        "title": "Petting Zoos",
+        "alias": "pettingzoos",
+        "parent_alias": "zoos"
+    },
+    {
+        "title": "Pet Transportation",
+        "alias": "pettransport",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "Pet Waste Removal",
+        "alias": "petwasteremoval",
+        "parent_alias": "petservices"
+    },
+    {
+        "title": "PF/Comercial",
+        "alias": "pfcomercial",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Pharmacy",
+        "alias": "pharmacy",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Phlebologists",
+        "alias": "phlebologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Photo Booth Rentals",
+        "alias": "photoboothrentals",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Photography Classes",
+        "alias": "photoclasses",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Photographers",
+        "alias": "photographers",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Photography Stores & Services",
+        "alias": "photographystores",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Physical Therapy",
+        "alias": "physicaltherapy",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Doctors",
+        "alias": "physicians",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Piadina",
+        "alias": "piadina",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Piano Bars",
+        "alias": "pianobars",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Piano Services",
+        "alias": "pianoservices",
+        "parent_alias": "musicinstrumentservices"
+    },
+    {
+        "title": "Piano Stores",
+        "alias": "pianostores",
+        "parent_alias": "musicinstrumentservices"
+    },
+    {
+        "title": "Pickleball",
+        "alias": "pickleball",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Pick Your Own Farms",
+        "alias": "pickyourown",
+        "parent_alias": "farms"
+    },
+    {
+        "title": "Piemonte",
+        "alias": "piemonte",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Piercing",
+        "alias": "piercing",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Pierogis",
+        "alias": "pierogis",
+        "parent_alias": "polish"
+    },
+    {
+        "title": "Pilates",
+        "alias": "pilates",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Pita",
+        "alias": "pita",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Pizza",
+        "alias": "pizza",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Placenta Encapsulations",
+        "alias": "placentaencapsulation",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Planetarium",
+        "alias": "planetarium",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Plastic Surgeons",
+        "alias": "plasticsurgeons",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Playgrounds",
+        "alias": "playgrounds",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Playsets",
+        "alias": "playsets",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Plumbing",
+        "alias": "plumbing",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Plus Size Fashion",
+        "alias": "plus_size_fashion",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Podiatrists",
+        "alias": "podiatrists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Poke",
+        "alias": "poke",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Pole Dancing Classes",
+        "alias": "poledancingclasses",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Police Departments",
+        "alias": "policedepartments",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Polish",
+        "alias": "polish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Polynesian",
+        "alias": "polynesian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Pool & Billiards",
+        "alias": "poolbilliards",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Pool Cleaners",
+        "alias": "poolcleaners",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Pool Halls",
+        "alias": "poolhalls",
+        "parent_alias": "nightlife"
+    },
+    {
+        "title": "Pool & Hot Tub Service",
+        "alias": "poolservice",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Popcorn Shops",
+        "alias": "popcorn",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Pop-Up Restaurants",
+        "alias": "popuprestaurants",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Pop-up Shops",
+        "alias": "popupshops",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Portable Toilet Services",
+        "alias": "portabletoiletservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Portuguese",
+        "alias": "portuguese",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Post Offices",
+        "alias": "postoffices",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Postpartum Care",
+        "alias": "postpartumcare",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Potatoes",
+        "alias": "potatoes",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Poutineries",
+        "alias": "poutineries",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Powder Coating",
+        "alias": "powdercoating",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Prenatal/Perinatal Care",
+        "alias": "prenatal",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Preschools",
+        "alias": "preschools",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Pressure Washers",
+        "alias": "pressurewashers",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Pretzels",
+        "alias": "pretzels",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Preventive Medicine",
+        "alias": "preventivemedicine",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Print Media",
+        "alias": "printmedia",
+        "parent_alias": "massmedia"
+    },
+    {
+        "title": "Private Investigation",
+        "alias": "privateinvestigation",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Private Jet Charter",
+        "alias": "privatejetcharter",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Private Schools",
+        "alias": "privateschools",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Private Tutors",
+        "alias": "privatetutors",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Process Servers",
+        "alias": "processservers",
+        "parent_alias": "legalservices"
+    },
+    {
+        "title": "Proctologists",
+        "alias": "proctologist",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Product Design",
+        "alias": "productdesign",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Professional Services",
+        "alias": "professional",
+        "parent_alias": ""
+    },
+    {
+        "title": "Propane",
+        "alias": "propane",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Property Management",
+        "alias": "propertymgmt",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Props",
+        "alias": "props",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Prosthetics",
+        "alias": "prosthetics",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Prosthodontists",
+        "alias": "prosthodontists",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Provencal",
+        "alias": "provencal",
+        "parent_alias": "french"
+    },
+    {
+        "title": "Psychiatrists",
+        "alias": "psychiatrists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Supernatural Readings",
+        "alias": "psychic_astrology",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Psychic Mediums",
+        "alias": "psychicmediums",
+        "parent_alias": "psychic_astrology"
+    },
+    {
+        "title": "Psychics",
+        "alias": "psychics",
+        "parent_alias": "psychic_astrology"
+    },
+    {
+        "title": "Psychoanalysts",
+        "alias": "psychoanalysts",
+        "parent_alias": "c_and_mh"
+    },
+    {
+        "title": "Psychologists",
+        "alias": "psychologists",
+        "parent_alias": "c_and_mh"
+    },
+    {
+        "title": "Psychotechnical Tests",
+        "alias": "psychotechnicaltests",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Psychotherapists",
+        "alias": "psychotherapists",
+        "parent_alias": "c_and_mh"
+    },
+    {
+        "title": "Pub Food",
+        "alias": "pubfood",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Public Adjusters",
+        "alias": "publicadjusters",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Public Art",
+        "alias": "publicart",
+        "parent_alias": "localflavor"
+    },
+    {
+        "title": "Public Markets",
+        "alias": "publicmarkets",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Public Plazas",
+        "alias": "publicplazas",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Public Relations",
+        "alias": "publicrelations",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Public Services & Government",
+        "alias": "publicservicesgovt",
+        "parent_alias": ""
+    },
+    {
+        "title": "Public Transportation",
+        "alias": "publictransport",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Pubs",
+        "alias": "pubs",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Pueblan",
+        "alias": "pueblan",
+        "parent_alias": "mexican"
+    },
+    {
+        "title": "Puerto Rican",
+        "alias": "puertorican",
+        "parent_alias": "caribbean"
+    },
+    {
+        "title": "Pulmonologist",
+        "alias": "pulmonologist",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Pulquerias",
+        "alias": "pulquerias",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Pumpkin Patches",
+        "alias": "pumpkinpatches",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Qi Gong",
+        "alias": "qigong",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Races & Competitions",
+        "alias": "races",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Race Tracks",
+        "alias": "racetracks",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Racing Experience",
+        "alias": "racingexperience",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Radiologists",
+        "alias": "radiologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Radio Stations",
+        "alias": "radiostations",
+        "parent_alias": "massmedia"
+    },
+    {
+        "title": "Rafting/Kayaking",
+        "alias": "rafting",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Ramen",
+        "alias": "ramen",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Ranches",
+        "alias": "ranches",
+        "parent_alias": "farms"
+    },
+    {
+        "title": "Live/Raw Food",
+        "alias": "raw_food",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Real Estate",
+        "alias": "realestate",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Real Estate Agents",
+        "alias": "realestateagents",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Real Estate Law",
+        "alias": "realestatelawyers",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Real Estate Services",
+        "alias": "realestatesvcs",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Record Labels",
+        "alias": "record_labels",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Recording & Rehearsal Studios",
+        "alias": "recording_studios",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Recreation Centers",
+        "alias": "recreation",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Recycling Center",
+        "alias": "recyclingcenter",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Refinishing Services",
+        "alias": "refinishing",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Reflexology",
+        "alias": "reflexology",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Registration Services",
+        "alias": "registrationservices",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Registry Office",
+        "alias": "registry_office",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Rehabilitation Center",
+        "alias": "rehabilitation_center",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Reiki",
+        "alias": "reiki",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Religious Items",
+        "alias": "religiousitems",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Religious Organizations",
+        "alias": "religiousorgs",
+        "parent_alias": ""
+    },
+    {
+        "title": "Religious Schools",
+        "alias": "religiousschools",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Furniture Rental",
+        "alias": "rentfurniture",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Reproductive Health Services",
+        "alias": "reproductivehealthservices",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Reptile Shops",
+        "alias": "reptileshops",
+        "parent_alias": "petstore"
+    },
+    {
+        "title": "Residences",
+        "alias": "residences",
+        "parent_alias": "hotels"
+    },
+    {
+        "title": "Resorts",
+        "alias": "resorts",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Restaurants",
+        "alias": "restaurants",
+        "parent_alias": ""
+    },
+    {
+        "title": "Rest Stops",
+        "alias": "reststops",
+        "parent_alias": "hotels"
+    },
+    {
+        "title": "Retina Specialists",
+        "alias": "retinaspecialists",
+        "parent_alias": "opthamalogists"
+    },
+    {
+        "title": "Retirement Homes",
+        "alias": "retirement_homes",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Reunion",
+        "alias": "reunion",
+        "parent_alias": "french"
+    },
+    {
+        "title": "Furniture Reupholstery",
+        "alias": "reupholstery",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Rheumatologists",
+        "alias": "rhematologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Rhinelandian",
+        "alias": "rhinelandian",
+        "parent_alias": "german"
+    },
+    {
+        "title": "Ribatejo",
+        "alias": "ribatejo",
+        "parent_alias": "portuguese"
+    },
+    {
+        "title": "Rice",
+        "alias": "riceshop",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Roadside Assistance",
+        "alias": "roadsideassist",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Robatayaki",
+        "alias": "robatayaki",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Rock Climbing",
+        "alias": "rock_climbing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Rodeo",
+        "alias": "rodeo",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Rodizios",
+        "alias": "rodizios",
+        "parent_alias": "brazilian"
+    },
+    {
+        "title": "Rolfing",
+        "alias": "rolfing",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Roman",
+        "alias": "roman",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Romanian",
+        "alias": "romanian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Roofing",
+        "alias": "roofing",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Roof Inspectors",
+        "alias": "roofinspectors",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Rotisserie Chicken",
+        "alias": "rotisserie_chicken",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Rugs",
+        "alias": "rugs",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Rumanian",
+        "alias": "rumanian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Russian",
+        "alias": "russian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "RV Dealers",
+        "alias": "rv_dealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "RV Parks",
+        "alias": "rvparks",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "RV Rental",
+        "alias": "rvrental",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "RV Repair",
+        "alias": "rvrepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Ryokan",
+        "alias": "ryokan",
+        "parent_alias": "hotels"
+    },
+    {
+        "title": "Safe Stores",
+        "alias": "safestores",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Safety Equipment",
+        "alias": "safetyequipment",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Sailing",
+        "alias": "sailing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Sake Bars",
+        "alias": "sakebars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Salad",
+        "alias": "salad",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Salumerie",
+        "alias": "salumerie",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Salvadoran",
+        "alias": "salvadoran",
+        "parent_alias": "latin"
+    },
+    {
+        "title": "Samba Schools",
+        "alias": "sambaschools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Sandblasting",
+        "alias": "sandblasting",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Sandwiches",
+        "alias": "sandwiches",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Sardinian",
+        "alias": "sardinian",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Sauna Installation & Repair",
+        "alias": "saunainstallation",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Saunas",
+        "alias": "saunas",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Scandinavian",
+        "alias": "scandinavian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Scandinavian Design",
+        "alias": "scandinaviandesign",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Scavenger Hunts",
+        "alias": "scavengerhunts",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Schnitzel",
+        "alias": "schnitzel",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Scooter Rentals",
+        "alias": "scooterrentals",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Scooter Tours",
+        "alias": "scootertours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Scottish",
+        "alias": "scottish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Screen Printing/T-Shirt Printing",
+        "alias": "screen_printing_tshirt_printing",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Screen Printing",
+        "alias": "screenprinting",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Scuba Diving",
+        "alias": "scuba",
+        "parent_alias": "diving"
+    },
+    {
+        "title": "Seafood",
+        "alias": "seafood",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Seafood Markets",
+        "alias": "seafoodmarkets",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Holiday Decorating Services",
+        "alias": "seasonaldecorservices",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Security Services",
+        "alias": "security",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Security Systems",
+        "alias": "securitysystems",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Self-defense Classes",
+        "alias": "selfdefenseclasses",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Self Storage",
+        "alias": "selfstorage",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Senegalese",
+        "alias": "senegalese",
+        "parent_alias": "african"
+    },
+    {
+        "title": "Senior Centers",
+        "alias": "seniorcenters",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Septic Services",
+        "alias": "septicservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Serbo Croatian",
+        "alias": "serbocroatian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Service Stations",
+        "alias": "service_stations",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Gas Stations",
+        "alias": "servicestations",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Session Photography",
+        "alias": "sessionphotography",
+        "parent_alias": "photographers"
+    },
+    {
+        "title": "Sewing & Alterations",
+        "alias": "sewingalterations",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Sex Therapists",
+        "alias": "sextherapists",
+        "parent_alias": "c_and_mh"
+    },
+    {
+        "title": "Shanghainese",
+        "alias": "shanghainese",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Shared Office Spaces",
+        "alias": "sharedofficespaces",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Shared Taxis",
+        "alias": "sharedtaxis",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Shaved Ice",
+        "alias": "shavedice",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Shaved Snow",
+        "alias": "shavedsnow",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Sheds & Outdoor Storage",
+        "alias": "shedsandoutdoorstorage",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Shipping Centers",
+        "alias": "shipping_centers",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Shoe Repair",
+        "alias": "shoerepair",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Shoe Stores",
+        "alias": "shoes",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Shoe Shine",
+        "alias": "shoeshine",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Shopping",
+        "alias": "shopping",
+        "parent_alias": ""
+    },
+    {
+        "title": "Shopping Centers",
+        "alias": "shoppingcenters",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Shopping Passages",
+        "alias": "shoppingpassages",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Shredding Services",
+        "alias": "shredding",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Shrines",
+        "alias": "shrines",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Shutters",
+        "alias": "shutters",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Sicilian",
+        "alias": "sicilian",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Signature Cuisine",
+        "alias": "signature_cuisine",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Signmaking",
+        "alias": "signmaking",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Sikh Temples",
+        "alias": "sikhtemples",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Silent Disco",
+        "alias": "silentdisco",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Singaporean",
+        "alias": "singaporean",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Skate Parks",
+        "alias": "skate_parks",
+        "parent_alias": "parks"
+    },
+    {
+        "title": "Skate Shops",
+        "alias": "skateshops",
+        "parent_alias": "sportgoods"
+    },
+    {
+        "title": "Skating Rinks",
+        "alias": "skatingrinks",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Skiing",
+        "alias": "skiing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Skilled Nursing",
+        "alias": "skillednursing",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Skin Care",
+        "alias": "skincare",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Ski Resorts",
+        "alias": "skiresorts",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Ski Schools",
+        "alias": "skischools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Ski & Snowboard Shops",
+        "alias": "skishops",
+        "parent_alias": "sportgoods"
+    },
+    {
+        "title": "Skydiving",
+        "alias": "skydiving",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Sledding",
+        "alias": "sledding",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Sleep Specialists",
+        "alias": "sleepspecialists",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Sleepwear",
+        "alias": "sleepwear",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Slovakian",
+        "alias": "slovakian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Smog Check Stations",
+        "alias": "smog_check_stations",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Smokehouse",
+        "alias": "smokehouse",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Smoking Areas",
+        "alias": "smokingareas",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Snorkeling",
+        "alias": "snorkeling",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Snow Removal",
+        "alias": "snowremoval",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Snuggle Services",
+        "alias": "snuggleservices",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Soba",
+        "alias": "soba",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Social Clubs",
+        "alias": "social_clubs",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Social Security Law",
+        "alias": "socialsecuritylaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Software Development",
+        "alias": "softwaredevelopment",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Solar Installation",
+        "alias": "solarinstallation",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Solar Panel Cleaning",
+        "alias": "solarpanelcleaning",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Somali",
+        "alias": "somali",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Sommelier Services",
+        "alias": "sommelierservices",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Sophrologists",
+        "alias": "sophrologists",
+        "parent_alias": "c_and_mh"
+    },
+    {
+        "title": "Soul Food",
+        "alias": "soulfood",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Soup",
+        "alias": "soup",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "South African",
+        "alias": "southafrican",
+        "parent_alias": "african"
+    },
+    {
+        "title": "Southern",
+        "alias": "southern",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Souvenir Shops",
+        "alias": "souvenirs",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Spanish",
+        "alias": "spanish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Day Spas",
+        "alias": "spas",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Speakeasies",
+        "alias": "speakeasies",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Special Bikes",
+        "alias": "specialbikes",
+        "parent_alias": "bicycles"
+    },
+    {
+        "title": "Special Education",
+        "alias": "specialed",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Specialty Schools",
+        "alias": "specialtyschools",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Speech Therapists",
+        "alias": "speech_therapists",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Speech Training",
+        "alias": "speechtraining",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Sperm Clinic",
+        "alias": "spermclinic",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Spin Classes",
+        "alias": "spinclasses",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Spine Surgeons",
+        "alias": "spinesurgeons",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Spiritism",
+        "alias": "spiritism",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Spiritual Shop",
+        "alias": "spiritual_shop",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Sport Equipment Hire",
+        "alias": "sport_equipment_hire",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Sporting Goods",
+        "alias": "sportgoods",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Sports Clubs",
+        "alias": "sports_clubs",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Sports Bars",
+        "alias": "sportsbars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Sports Betting",
+        "alias": "sportsbetting",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Sports Medicine",
+        "alias": "sportsmed",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Sports Psychologists",
+        "alias": "sportspsychologists",
+        "parent_alias": "c_and_mh"
+    },
+    {
+        "title": "Professional Sports Teams",
+        "alias": "sportsteams",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Sports Wear",
+        "alias": "sportswear",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Spray Tanning",
+        "alias": "spraytanning",
+        "parent_alias": "tanning"
+    },
+    {
+        "title": "Squash",
+        "alias": "squash",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Sri Lankan",
+        "alias": "srilankan",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Stadiums & Arenas",
+        "alias": "stadiumsarenas",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Cards & Stationery",
+        "alias": "stationery",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Steakhouses",
+        "alias": "steak",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Car Stereo Installation",
+        "alias": "stereo_installation",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Stockings",
+        "alias": "stockings",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Stonemasons",
+        "alias": "stonemasons",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Street Art",
+        "alias": "streetart",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Street Vendors",
+        "alias": "streetvendors",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Strip Clubs",
+        "alias": "stripclubs",
+        "parent_alias": "adultentertainment"
+    },
+    {
+        "title": "Striptease Dancers",
+        "alias": "stripteasedancers",
+        "parent_alias": "adultentertainment"
+    },
+    {
+        "title": "Structural Engineers",
+        "alias": "structuralengineers",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Stucco Services",
+        "alias": "stucco",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Studio Taping",
+        "alias": "studiotaping",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "French Southwest",
+        "alias": "sud_ouest",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Sugaring",
+        "alias": "sugaring",
+        "parent_alias": "hairremoval"
+    },
+    {
+        "title": "Sugar Shacks",
+        "alias": "sugarshacks",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Sukiyaki",
+        "alias": "sukiyaki",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Summer Camps",
+        "alias": "summer_camps",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Sunglasses",
+        "alias": "sunglasses",
+        "parent_alias": "opticians"
+    },
+    {
+        "title": "Supper Clubs",
+        "alias": "supperclubs",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Restaurant Supplies",
+        "alias": "suppliesrestaurant",
+        "parent_alias": "wholesalers"
+    },
+    {
+        "title": "Surfing",
+        "alias": "surfing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Surf Lifesaving",
+        "alias": "surflifesaving",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Surf Schools",
+        "alias": "surfschools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Surf Shop",
+        "alias": "surfshop",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Surgeons",
+        "alias": "surgeons",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Sushi Bars",
+        "alias": "sushi",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Swabian",
+        "alias": "swabian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Swedish",
+        "alias": "swedish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Swimming Lessons/Schools",
+        "alias": "swimminglessons",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Swimming Pools",
+        "alias": "swimmingpools",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Swimwear",
+        "alias": "swimwear",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Swiss Food",
+        "alias": "swissfood",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Synagogues",
+        "alias": "synagogues",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Syrian",
+        "alias": "syrian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Szechuan",
+        "alias": "szechuan",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Tabac",
+        "alias": "tabac",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Tabernas",
+        "alias": "tabernas",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Tablao Flamenco",
+        "alias": "tablaoflamenco",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Tabletop Games",
+        "alias": "tabletopgames",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Tableware",
+        "alias": "tableware",
+        "parent_alias": "homeandgarden"
+    },
+    {
+        "title": "Tacos",
+        "alias": "tacos",
+        "parent_alias": "mexican"
+    },
+    {
+        "title": "Taekwondo",
+        "alias": "taekwondo",
+        "parent_alias": "martialarts"
+    },
+    {
+        "title": "Tai Chi",
+        "alias": "taichi",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Taiwanese",
+        "alias": "taiwanese",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Taiyaki",
+        "alias": "taiyaki",
+        "parent_alias": "jpsweets"
+    },
+    {
+        "title": "Takoyaki",
+        "alias": "takoyaki",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Talent Agencies",
+        "alias": "talentagencies",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Tamales",
+        "alias": "tamales",
+        "parent_alias": "mexican"
+    },
+    {
+        "title": "Tanning",
+        "alias": "tanning",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Tanning Beds",
+        "alias": "tanningbeds",
+        "parent_alias": "tanning"
+    },
+    {
+        "title": "Taoist Temples",
+        "alias": "taoisttemples",
+        "parent_alias": "religiousorgs"
+    },
+    {
+        "title": "Tapas Bars",
+        "alias": "tapas",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Tapas/Small Plates",
+        "alias": "tapasmallplates",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Tasting Classes",
+        "alias": "tastingclasses",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Tattoo",
+        "alias": "tattoo",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Tattoo Removal",
+        "alias": "tattooremoval",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Tavola Calda",
+        "alias": "tavolacalda",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Taxidermy",
+        "alias": "taxidermy",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Taxis",
+        "alias": "taxis",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Tax Law",
+        "alias": "taxlaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Tax Office",
+        "alias": "taxoffice",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Tax Services",
+        "alias": "taxservices",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Traditional Chinese Medicine",
+        "alias": "tcm",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Tea Rooms",
+        "alias": "tea",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Teacher Supplies",
+        "alias": "teachersupplies",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Team Building Activities",
+        "alias": "teambuilding",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Teeth Whitening",
+        "alias": "teethwhitening",
+        "parent_alias": "beautysvc"
+    },
+    {
+        "title": "Telecommunications",
+        "alias": "telecommunications",
+        "parent_alias": "itservices"
+    },
+    {
+        "title": "Television Service Providers",
+        "alias": "televisionserviceproviders",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Television Stations",
+        "alias": "televisionstations",
+        "parent_alias": "massmedia"
+    },
+    {
+        "title": "Tempura",
+        "alias": "tempura",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Tenant and Eviction Law",
+        "alias": "tenantlaw",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Tennis",
+        "alias": "tennis",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Teochew",
+        "alias": "teochew",
+        "parent_alias": "chinese"
+    },
+    {
+        "title": "Teppanyaki",
+        "alias": "teppanyaki",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Test Preparation",
+        "alias": "testprep",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Tex-Mex",
+        "alias": "tex-mex",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Thai",
+        "alias": "thai",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Performing Arts",
+        "alias": "theater",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Themed Cafes",
+        "alias": "themedcafes",
+        "parent_alias": "cafes"
+    },
+    {
+        "title": "Threading Services",
+        "alias": "threadingservices",
+        "parent_alias": "hairremoval"
+    },
+    {
+        "title": "Thrift Stores",
+        "alias": "thrift_stores",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Tickets",
+        "alias": "tickets",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Ticket Sales",
+        "alias": "ticketsales",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Tiki Bars",
+        "alias": "tikibars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Tiling",
+        "alias": "tiling",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Tires",
+        "alias": "tires",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Title Loans",
+        "alias": "titleloans",
+        "parent_alias": "financialservices"
+    },
+    {
+        "title": "Tobacco Shops",
+        "alias": "tobaccoshops",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Tofu Shops",
+        "alias": "tofu",
+        "parent_alias": "gourmet"
+    },
+    {
+        "title": "Tonkatsu",
+        "alias": "tonkatsu",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Torshi",
+        "alias": "torshi",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Tortillas",
+        "alias": "tortillas",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Tours",
+        "alias": "tours",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Towing",
+        "alias": "towing",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Town Car Service",
+        "alias": "towncarservice",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Town Hall",
+        "alias": "townhall",
+        "parent_alias": "publicservicesgovt"
+    },
+    {
+        "title": "Toxicologists",
+        "alias": "toxicologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Toy Stores",
+        "alias": "toys",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "American",
+        "alias": "tradamerican",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Traditional Clothing",
+        "alias": "tradclothing",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Trade Fairs",
+        "alias": "tradefairs",
+        "parent_alias": "festivals"
+    },
+    {
+        "title": "Traditional Swedish",
+        "alias": "traditional_swedish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Traffic Schools",
+        "alias": "trafficschools",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Traffic Ticketing Law",
+        "alias": "trafficticketinglaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Trailer Dealers",
+        "alias": "trailerdealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Trailer Rental",
+        "alias": "trailerrental",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Trailer Repair",
+        "alias": "trailerrepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Trains",
+        "alias": "trains",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Train Stations",
+        "alias": "trainstations",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Trampoline Parks",
+        "alias": "trampoline",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Translation Services",
+        "alias": "translationservices",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Transmission Repair",
+        "alias": "transmissionrepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Transportation",
+        "alias": "transport",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Tras-os-Montes",
+        "alias": "tras_os_montes",
+        "parent_alias": "portuguese"
+    },
+    {
+        "title": "Trattorie",
+        "alias": "trattorie",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Travel Agents",
+        "alias": "travelagents",
+        "parent_alias": "travelservices"
+    },
+    {
+        "title": "Travel Services",
+        "alias": "travelservices",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Tree Services",
+        "alias": "treeservices",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Trinidadian",
+        "alias": "trinidadian",
+        "parent_alias": "caribbean"
+    },
+    {
+        "title": "Trivia Hosts",
+        "alias": "triviahosts",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Trophy Shops",
+        "alias": "trophyshops",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Tropical Medicine",
+        "alias": "tropicalmedicine",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Truck Rental",
+        "alias": "truck_rental",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Commercial Truck Dealers",
+        "alias": "truckdealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Commercial Truck Repair",
+        "alias": "truckrepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Tubing",
+        "alias": "tubing",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Tui Na",
+        "alias": "tuina",
+        "parent_alias": "tcm"
+    },
+    {
+        "title": "Turkish",
+        "alias": "turkish",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Turkish Ravioli",
+        "alias": "turkishravioli",
+        "parent_alias": "turkish"
+    },
+    {
+        "title": "Tuscan",
+        "alias": "tuscan",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Tutoring Centers",
+        "alias": "tutoring",
+        "parent_alias": "education"
+    },
+    {
+        "title": "TV Mounting",
+        "alias": "tvmounting",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Udon",
+        "alias": "udon",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Ukrainian",
+        "alias": "ukrainian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Ultrasound Imaging Centers",
+        "alias": "ultrasoundimagingcenters",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Unagi",
+        "alias": "unagi",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Undersea/Hyperbaric Medicine",
+        "alias": "underseamedicine",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Uniforms",
+        "alias": "uniforms",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "University Housing",
+        "alias": "university_housing",
+        "parent_alias": "realestate"
+    },
+    {
+        "title": "Unofficial Yelp Events",
+        "alias": "unofficialyelpevents",
+        "parent_alias": "localflavor"
+    },
+    {
+        "title": "Urgent Care",
+        "alias": "urgent_care",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Urologists",
+        "alias": "urologists",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Used Bookstore",
+        "alias": "usedbooks",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Used Car Dealers",
+        "alias": "usedcardealers",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Utilities",
+        "alias": "utilities",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Uzbek",
+        "alias": "uzbek",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Vacation Rentals",
+        "alias": "vacation_rentals",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Vacation Rental Agents",
+        "alias": "vacationrentalagents",
+        "parent_alias": "hotelstravel"
+    },
+    {
+        "title": "Valet Services",
+        "alias": "valetservices",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Vape Shops",
+        "alias": "vapeshops",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Vascular Medicine",
+        "alias": "vascularmedicine",
+        "parent_alias": "physicians"
+    },
+    {
+        "title": "Vegan",
+        "alias": "vegan",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Vegetarian",
+        "alias": "vegetarian",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Vehicle Shipping",
+        "alias": "vehicleshipping",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Vehicle Wraps",
+        "alias": "vehiclewraps",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Venetian",
+        "alias": "venetian",
+        "parent_alias": "italian"
+    },
+    {
+        "title": "Venezuelan",
+        "alias": "venezuelan",
+        "parent_alias": "latin"
+    },
+    {
+        "title": "Venison",
+        "alias": "venison",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Venues & Event Spaces",
+        "alias": "venues",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Vermouth Bars",
+        "alias": "vermouthbars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Veterinarians",
+        "alias": "vet",
+        "parent_alias": "pets"
+    },
+    {
+        "title": "Veterans Organizations",
+        "alias": "veteransorganizations",
+        "parent_alias": "social_clubs"
+    },
+    {
+        "title": "Videos & Video Game Rental",
+        "alias": "videoandgames",
+        "parent_alias": "media"
+    },
+    {
+        "title": "Video/Film Production",
+        "alias": "videofilmproductions",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Video Game Stores",
+        "alias": "videogamestores",
+        "parent_alias": "media"
+    },
+    {
+        "title": "Videographers",
+        "alias": "videographers",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Vietnamese",
+        "alias": "vietnamese",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Used, Vintage & Consignment",
+        "alias": "vintage",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Vinyl Records",
+        "alias": "vinyl_records",
+        "parent_alias": "media"
+    },
+    {
+        "title": "Siding",
+        "alias": "vinylsiding",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Virtual Reality Centers",
+        "alias": "virtualrealitycenters",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Visitor Centers",
+        "alias": "visitorcenters",
+        "parent_alias": "travelservices"
+    },
+    {
+        "title": "Vitamins & Supplements",
+        "alias": "vitaminssupplements",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Vocal Coach",
+        "alias": "vocalcoach",
+        "parent_alias": "musicinstrumentservices"
+    },
+    {
+        "title": "Vocational & Technical School",
+        "alias": "vocation",
+        "parent_alias": "specialtyschools"
+    },
+    {
+        "title": "Volleyball",
+        "alias": "volleyball",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Waffles",
+        "alias": "waffles",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Waldorf Schools",
+        "alias": "waldorfschools",
+        "parent_alias": "education"
+    },
+    {
+        "title": "Walk-in Clinics",
+        "alias": "walkinclinics",
+        "parent_alias": "medcenters"
+    },
+    {
+        "title": "Walking Tours",
+        "alias": "walkingtours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Wallpapering",
+        "alias": "wallpapering",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Watch Repair",
+        "alias": "watch_repair",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Watches",
+        "alias": "watches",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Water Delivery",
+        "alias": "waterdelivery",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Water Heater Installation/Repair",
+        "alias": "waterheaterinstallrepair",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Water Parks",
+        "alias": "waterparks",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Waterproofing",
+        "alias": "waterproofing",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Water Purification Services",
+        "alias": "waterpurification",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Water Stores",
+        "alias": "waterstores",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Water Suppliers",
+        "alias": "watersuppliers",
+        "parent_alias": "utilities"
+    },
+    {
+        "title": "Water Taxis",
+        "alias": "watertaxis",
+        "parent_alias": "transport"
+    },
+    {
+        "title": "Waxing",
+        "alias": "waxing",
+        "parent_alias": "hairremoval"
+    },
+    {
+        "title": "Web Design",
+        "alias": "web_design",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Wedding Planning",
+        "alias": "wedding_planning",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Wedding Chapels",
+        "alias": "weddingchappels",
+        "parent_alias": "eventservices"
+    },
+    {
+        "title": "Weight Loss Centers",
+        "alias": "weightlosscenters",
+        "parent_alias": "health"
+    },
+    {
+        "title": "Well Drilling",
+        "alias": "welldrilling",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Western Style Japanese Food",
+        "alias": "westernjapanese",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Whale Watching Tours",
+        "alias": "whalewatchingtours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Wheel & Rim Repair",
+        "alias": "wheelrimrepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Whiskey Bars",
+        "alias": "whiskeybars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Wholesale Stores",
+        "alias": "wholesale_stores",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Wholesalers",
+        "alias": "wholesalers",
+        "parent_alias": "professional"
+    },
+    {
+        "title": "Wigs",
+        "alias": "wigs",
+        "parent_alias": "shopping"
+    },
+    {
+        "title": "Wildlife Control",
+        "alias": "wildlifecontrol",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Wildlife Hunting Ranges",
+        "alias": "wildlifehunting",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Wills, Trusts, & Probates",
+        "alias": "willstrustsprobates",
+        "parent_alias": "estateplanning"
+    },
+    {
+        "title": "Windows Installation",
+        "alias": "windowsinstallation",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Window Washing",
+        "alias": "windowwashing",
+        "parent_alias": "homeservices"
+    },
+    {
+        "title": "Windshield Installation & Repair",
+        "alias": "windshieldinstallrepair",
+        "parent_alias": "auto"
+    },
+    {
+        "title": "Wine Bars",
+        "alias": "wine_bars",
+        "parent_alias": "bars"
+    },
+    {
+        "title": "Wineries",
+        "alias": "wineries",
+        "parent_alias": "arts"
+    },
+    {
+        "title": "Wine Tasting Classes",
+        "alias": "winetasteclasses",
+        "parent_alias": "tastingclasses"
+    },
+    {
+        "title": "Wine Tasting Room",
+        "alias": "winetastingroom",
+        "parent_alias": "wineries"
+    },
+    {
+        "title": "Wine Tours",
+        "alias": "winetours",
+        "parent_alias": "tours"
+    },
+    {
+        "title": "Wok",
+        "alias": "wok",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Women's Clothing",
+        "alias": "womenscloth",
+        "parent_alias": "fashion"
+    },
+    {
+        "title": "Workers Compensation Law",
+        "alias": "workerscomplaw",
+        "parent_alias": "lawyers"
+    },
+    {
+        "title": "Wraps",
+        "alias": "wraps",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Christmas Markets",
+        "alias": "xmasmarkets",
+        "parent_alias": "festivals"
+    },
+    {
+        "title": "Yakiniku",
+        "alias": "yakiniku",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Yakitori",
+        "alias": "yakitori",
+        "parent_alias": "japanese"
+    },
+    {
+        "title": "Yelp Events",
+        "alias": "yelpevents",
+        "parent_alias": "localflavor"
+    },
+    {
+        "title": "Yoga",
+        "alias": "yoga",
+        "parent_alias": "fitness"
+    },
+    {
+        "title": "Youth Club",
+        "alias": "youth_club",
+        "parent_alias": "localservices"
+    },
+    {
+        "title": "Yucatan",
+        "alias": "yucatan",
+        "parent_alias": "mexican"
+    },
+    {
+        "title": "Yugoslav",
+        "alias": "yugoslav",
+        "parent_alias": "restaurants"
+    },
+    {
+        "title": "Zapiekanka",
+        "alias": "zapiekanka",
+        "parent_alias": "food"
+    },
+    {
+        "title": "Ziplining",
+        "alias": "zipline",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Zoos",
+        "alias": "zoos",
+        "parent_alias": "active"
+    },
+    {
+        "title": "Zorbing",
+        "alias": "zorbing",
+        "parent_alias": "active"
+    }
+]

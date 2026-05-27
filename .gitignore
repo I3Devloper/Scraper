@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Environment variables (contains API secrets)
+.env
+env.txt
+
+# Data files (auto-generated, large)
+*backup_*.csv
+*.csv
+!web-Scrapping/categories_listing.csv
+!web-Scrapping/state_abbreviations.csv
+!web-Scrapping/yelp_usage.csv
+bayouhub/scraper_new/*.csv
+bayouhub/scraper_new/*.json
+bayouhub/merge/*.csv
+category_master.csv
+*.tmp
+*.temp
+
+# Streamlit
+.streamlit/
+
+# IDE / tool artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+.commandcode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/*.log
+logs/*.db
+!logs/.gitkeep

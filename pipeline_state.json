@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "started_at": "2026-05-21T14:23:38.990719",
+  "last_updated": "2026-05-27T12:56:03.439746",
+  "status": "paused",
+  "current_city_index": 2,
+  "current_city": "Shreveport",
+  "current_category_index": 356,
+  "current_category_alias": "cuban",
+  "completed_count": 3508,
+  "total_combos": 23640,
+  "api_calls_today": 81,
+  "api_calls_total": 81,
+  "silver_rows_before_start": 0,
+  "silver_rows_current": 89203,
+  "total_businesses_found": 184922,
+  "total_businesses_new_to_silver": 89203,
+  "errors": []
+}

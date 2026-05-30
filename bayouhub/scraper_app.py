@@ -79,7 +79,14 @@ def _run_health_check():
 
 
 if "_health_check_done" not in st.session_state:
-    st.session_state._health_errors = _run_health_check()
+    # Run health check in a background thread so it doesn't block the UI
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as ex:
+        future = ex.submit(_run_health_check)
+        try:
+            st.session_state._health_errors = future.result(timeout=15)
+        except concurrent.futures.TimeoutError:
+            st.session_state._health_errors = ["Health check timed out — API may be slow."]
     st.session_state._health_check_done = True
 
 if st.session_state.get("_health_errors"):
@@ -89,25 +96,33 @@ if st.session_state.get("_health_errors"):
             st.markdown(f"- {err}")
         st.caption("Fix your `.env` file and restart the app.")
 
-# Global reference to keep thread running across session reloads
-if "_global_worker" not in globals():
-    globals()["_global_worker"] = {
-        "thread": None,
-        "q": None,
-        "stop_event": None,
-        "last_status": [],
-        "last_progress": (0, 0),
-        "last_result": None,
-    }
+# Per-session worker registry — keyed by session ID to support multiple concurrent sessions
+if "_session_workers" not in globals():
+    globals()["_session_workers"] = {}
 
-# Sync session state with global worker state
+def _get_session_id() -> str:
+    """Return a stable ID for the current Streamlit session."""
+    ctx = st.runtime.scriptrunner.get_script_run_ctx()
+    return ctx.session_id if ctx else "default"
+
+def _get_global_worker() -> dict:
+    sid = _get_session_id()
+    if sid not in globals()["_session_workers"]:
+        globals()["_session_workers"][sid] = {
+            "thread": None, "q": None, "stop_event": None,
+            "last_status": [], "last_progress": (0, 0), "last_result": None,
+        }
+    return globals()["_session_workers"][sid]
+
+# Sync session state with this session's worker state
+_gw = _get_global_worker()
 if "worker" not in st.session_state or st.session_state.worker is None:
-    st.session_state.worker = globals()["_global_worker"]["thread"]
-    st.session_state.q = globals()["_global_worker"]["q"]
-    st.session_state.stop_event = globals()["_global_worker"]["stop_event"]
-    st.session_state.last_status = globals()["_global_worker"]["last_status"]
-    st.session_state.last_progress = globals()["_global_worker"]["last_progress"]
-    st.session_state.last_result = globals()["_global_worker"]["last_result"]
+    st.session_state.worker = _gw["thread"]
+    st.session_state.q = _gw["q"]
+    st.session_state.stop_event = _gw["stop_event"]
+    st.session_state.last_status = _gw["last_status"]
+    st.session_state.last_progress = _gw["last_progress"]
+    st.session_state.last_result = _gw["last_result"]
 
 for key in ["run_mode", "cleanup_done"]:
     if key not in st.session_state:
@@ -115,11 +130,16 @@ for key in ["run_mode", "cleanup_done"]:
 
 # ── Helper: detect next start row from output file ───────────────────────────
 def detect_start_row(output_path: str) -> int:
+    """Return the 1-based row number to resume from (= number of data rows already written + 1)."""
     if not os.path.isfile(output_path) or os.path.getsize(output_path) == 0:
         return 1
     try:
+        import csv
         with open(output_path, 'r', encoding='utf-8') as f:
-            return sum(1 for _ in f)
+            reader = csv.reader(f)
+            # Count rows excluding header
+            row_count = sum(1 for _ in reader) - 1
+        return max(1, row_count + 1)
     except Exception as e:
         logger.error(f"Error reading output file for start row detection: {e}")
         return 1
@@ -155,9 +175,9 @@ def _drain_queue(q: queue.Queue):
                 prog_current, prog_total = payload
             elif kind in ("done", "error"):
                 st.session_state.last_result = (kind, payload)
-                globals()["_global_worker"]["last_result"] = (kind, payload)
+                _get_global_worker()["last_result"] = (kind, payload)
                 st.session_state.worker = None
-                globals()["_global_worker"]["thread"] = None
+                _get_global_worker()["thread"] = None
         except queue.Empty:
             break
     if status_updates:
@@ -166,12 +186,12 @@ def _drain_queue(q: queue.Queue):
         if len(st.session_state.last_status) > 500:
             st.session_state.last_status = st.session_state.last_status[-500:]
     st.session_state.last_progress = (prog_current, prog_total)
-    globals()["_global_worker"]["last_progress"] = (prog_current, prog_total)
-    globals()["_global_worker"]["last_status"] = st.session_state.last_status
+    _get_global_worker()["last_progress"] = (prog_current, prog_total)
+    _get_global_worker()["last_status"] = st.session_state.last_status
 
 
 def start_daemon_thread(coro_creator):
-    """Helper to start the background thread, registering it globally."""
+    """Helper to start the background thread, registering it in this session's worker slot."""
     q = queue.Queue()
     stop_event = threading.Event()
     
@@ -180,14 +200,11 @@ def start_daemon_thread(coro_creator):
         
     t = threading.Thread(target=_run_worker, args=(coro_factory, q, stop_event), daemon=True)
     
-    globals()["_global_worker"] = {
-        "thread": t,
-        "q": q,
-        "stop_event": stop_event,
-        "last_status": [],
-        "last_progress": (0, 0),
-        "last_result": None,
-    }
+    gw = _get_global_worker()
+    gw.update({
+        "thread": t, "q": q, "stop_event": stop_event,
+        "last_status": [], "last_progress": (0, 0), "last_result": None,
+    })
     
     st.session_state.worker = t
     st.session_state.q = q
@@ -492,7 +509,8 @@ with control_col3:
         error_retry_count = 0
         if error_retry_exists:
             try:
-                error_retry_count = max(0, sum(1 for _ in open(ERROR_RETRY_CSV, 'r', encoding='utf-8')) - 1)
+                with open(ERROR_RETRY_CSV, 'r', encoding='utf-8') as _f:
+                    error_retry_count = max(0, sum(1 for _ in _f) - 1)
             except Exception:
                 pass
         btn_label = f"🔄 Retry error_retry.csv ({error_retry_count})" if error_retry_count > 0 else "🔄 Retry error_retry.csv"
@@ -747,14 +765,17 @@ if os.path.isfile(target_edit_path) and os.path.getsize(target_edit_path) > 0:
                 key="silver_data_editor"
             )
             
-            # Check if differences exist and save back
+            # Only save when user explicitly clicks Save
             clean_edited_df = edited_df.drop(columns=['Validation Status'], errors='ignore')
             clean_original_df = edit_df.drop(columns=['Validation Status'], errors='ignore')
             
-            if not clean_edited_df.equals(clean_original_df):
-                clean_edited_df.to_csv(target_edit_path, index=False)
-                st.success("✅ Changes saved successfully!")
-                st.rerun()
+            has_changes = not clean_edited_df.equals(clean_original_df)
+            if has_changes:
+                st.warning("⚠️ You have unsaved changes.")
+                if st.button("💾 Save Changes", type="primary"):
+                    clean_edited_df.to_csv(target_edit_path, index=False)
+                    st.success("✅ Changes saved successfully!")
+                    st.rerun()
                 
             # Show validation summary
             failed_count = (edited_df['Validation Status'] != 'OK').sum()

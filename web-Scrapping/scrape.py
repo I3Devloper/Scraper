@@ -14,7 +14,7 @@ if script_dir not in sys.path:
     sys.path.insert(0, script_dir)
 
 from format_csv import format_csv
-from rate_limiter import increment_yelp_calls, yelp_limit_warning
+from rate_limiter import yelp_limit_warning
 
 
 def scrape_website(search_info, progress_callback=None):
@@ -22,6 +22,10 @@ def scrape_website(search_info, progress_callback=None):
     Search Yelp with subcategory splitting for maximum coverage.
     search_info['categories'] should be a list of aliases (not titles).
     Each alias is searched separately and results are deduplicated by business ID.
+
+    search_info should provide either:
+      - 'pool': a YelpKeyPool (preferred — handles per-request rotation + 429 switching), or
+      - 'api_key': a single key string (legacy fallback)
     """
     category_aliases = search_info.get("categories", [])
 
@@ -52,7 +56,8 @@ def scrape_website(search_info, progress_callback=None):
             'term': search_info.get('term', ''),
             'location': search_info['location'],
             'categories': [alias],
-            'api_key': search_info['api_key']
+            'pool': search_info.get('pool'),
+            'api_key': search_info.get('api_key'),
         }
 
         try:
@@ -85,15 +90,48 @@ def scrape_website(search_info, progress_callback=None):
         return f'Error: CSV file generation failed. {e}'
 
 
+def _acquire_key(search_info):
+    """Return (key, label) using pool if available, else fall back to api_key."""
+    pool = search_info.get('pool')
+    if pool is not None:
+        acquired = pool.acquire()
+        if acquired is None:
+            return None, None
+        return acquired
+    legacy = search_info.get('api_key', '')
+    return (legacy, 'KEY_1') if legacy else (None, None)
+
+
+def _record_call(search_info, key):
+    pool = search_info.get('pool')
+    if pool is not None and key:
+        pool.record_call(key)
+
+
+def _handle_429(search_info, key, response):
+    """Mark current key exhausted and try to acquire a new one. Returns (key, label) or (None, None)."""
+    pool = search_info.get('pool')
+    if pool is None or not key:
+        return None, None
+    pool.handle_429(key, response)
+    nxt = pool.acquire()
+    return nxt if nxt else (None, None)
+
+
 def _fetch_businesses(search_info):
     """Silently fetch businesses from Yelp API. No Streamlit output. Returns list of business dicts."""
     url = 'https://api.yelp.com/v3/businesses/search'
-    headers = {'Authorization': f'Bearer {search_info["api_key"]}'}
+
+    api_key, key_label = _acquire_key(search_info)
+    if not api_key:
+        logger.warning("No Yelp API key available (pool exhausted or no key set)")
+        return []
+
     params = {
         'term': search_info.get('term', ''),
         'location': search_info['location'],
         'categories': search_info.get('categories', []),
-        'limit': 50
+        'limit': 50,
     }
 
     offset = 0
@@ -102,9 +140,16 @@ def _fetch_businesses(search_info):
 
     while True:
         params['offset'] = offset
+        headers = {'Authorization': f'Bearer {api_key}'}
         response = requests.get(url, headers=headers, params=params, timeout=30)
-        increment_yelp_calls(1)
+        _record_call(search_info, api_key)
 
+        if response.status_code == 429:
+            api_key, key_label = _handle_429(search_info, api_key, response)
+            if not api_key:
+                logger.warning("All keys exhausted mid-search; returning partial results")
+                break
+            continue
         if response.status_code != 200:
             break
 

@@ -21,6 +21,7 @@ import os
 import sqlite3
 import sys
 import json
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, Any
@@ -42,69 +43,53 @@ class SQLiteHandler(logging.Handler):
     def __init__(self, db_path: Path):
         super().__init__()
         self.db_path = db_path
+        self._lock = threading.Lock()
+        self._conn = sqlite3.connect(str(db_path), check_same_thread=False)
+        self._conn.execute("PRAGMA journal_mode=WAL")
+        self._conn.execute("PRAGMA synchronous=NORMAL")
         self._init_db()
 
     def _init_db(self):
-        with sqlite3.connect(self.db_path) as conn:
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS logs (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    timestamp TEXT NOT NULL,
-                    level TEXT NOT NULL,
-                    logger_name TEXT NOT NULL,
-                    message TEXT NOT NULL,
-                    module TEXT,
-                    function TEXT,
-                    line INTEGER,
-                    extra_data TEXT
-                )
-            """)
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS business_events (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    timestamp TEXT NOT NULL,
-                    event_type TEXT NOT NULL,
-                    business_name TEXT,
-                    city TEXT,
-                    category TEXT,
-                    data TEXT
-                )
-            """)
-            conn.execute("""
-                CREATE INDEX IF NOT EXISTS idx_logs_timestamp ON logs(timestamp)
-            """)
-            conn.execute("""
-                CREATE INDEX IF NOT EXISTS idx_logs_level ON logs(level)
-            """)
-            conn.execute("""
-                CREATE INDEX IF NOT EXISTS idx_events_type ON business_events(event_type)
-            """)
-            conn.execute("""
-                CREATE INDEX IF NOT EXISTS idx_events_timestamp ON business_events(timestamp)
-            """)
+        self._conn.executescript("""
+            CREATE TABLE IF NOT EXISTS logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                timestamp TEXT NOT NULL,
+                level TEXT NOT NULL,
+                logger_name TEXT NOT NULL,
+                message TEXT NOT NULL,
+                module TEXT,
+                function TEXT,
+                line INTEGER,
+                extra_data TEXT
+            );
+            CREATE TABLE IF NOT EXISTS business_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                timestamp TEXT NOT NULL,
+                event_type TEXT NOT NULL,
+                business_name TEXT,
+                city TEXT,
+                category TEXT,
+                data TEXT
+            );
+            CREATE INDEX IF NOT EXISTS idx_logs_timestamp ON logs(timestamp);
+            CREATE INDEX IF NOT EXISTS idx_logs_level ON logs(level);
+            CREATE INDEX IF NOT EXISTS idx_events_type ON business_events(event_type);
+            CREATE INDEX IF NOT EXISTS idx_events_timestamp ON business_events(timestamp);
+        """)
+        self._conn.commit()
 
     def emit(self, record: logging.LogRecord):
         try:
             ts = datetime.fromtimestamp(record.created, tz=timezone.utc).isoformat()
             extra_data = json.dumps(getattr(record, "extra_data", {}), default=str)
-
-            with sqlite3.connect(self.db_path) as conn:
-                conn.execute(
-                    """
-                    INSERT INTO logs (timestamp, level, logger_name, message, module, function, line, extra_data)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        ts,
-                        record.levelname,
-                        record.name,
-                        record.getMessage(),
-                        record.module,
-                        record.funcName,
-                        record.lineno,
-                        extra_data,
-                    ),
+            with self._lock:
+                self._conn.execute(
+                    "INSERT INTO logs (timestamp, level, logger_name, message, module, function, line, extra_data) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (ts, record.levelname, record.name, record.getMessage(),
+                     record.module, record.funcName, record.lineno, extra_data),
                 )
+                self._conn.commit()
         except Exception:
             self.handleError(record)
 
@@ -118,15 +103,20 @@ class SQLiteHandler(logging.Handler):
     ):
         ts = datetime.now(tz=timezone.utc).isoformat()
         data_json = json.dumps(data or {}, default=str)
-
-        with sqlite3.connect(self.db_path) as conn:
-            conn.execute(
-                """
-                INSERT INTO business_events (timestamp, event_type, business_name, city, category, data)
-                VALUES (?, ?, ?, ?, ?, ?)
-                """,
+        with self._lock:
+            self._conn.execute(
+                "INSERT INTO business_events (timestamp, event_type, business_name, city, category, data) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
                 (ts, event_type, business_name, city, category, data_json),
             )
+            self._conn.commit()
+
+    def close(self):
+        try:
+            self._conn.close()
+        except Exception:
+            pass
+        super().close()
 
 
 # ── Colored Formatter ────────────────────────────────────────────────────────

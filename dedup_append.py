@@ -220,8 +220,11 @@ for idx, row in listing_df.iterrows():
         merged_listing = current_cats + missing_in_listing
         merged_master = master_cats + new_to_master
 
-        # Update listing row
-        _set_categories(listing_df.loc[idx], listing_cat_cols, merged_listing)
+        # Update listing row (must update via dict then assign back to DataFrame)
+        row_dict = listing_df.loc[idx].to_dict()
+        _set_categories(row_dict, listing_cat_cols, merged_listing)
+        for c in listing_cat_cols:
+            listing_df.at[idx, c] = row_dict.get(c, '')
 
         # Update master row
         master_lookup[key] = dict(master_row)
@@ -265,16 +268,13 @@ for idx, row in listing_df.iterrows():
     # Check silver_v2 duplicate
     new_businesses_mask.append(key not in silver_keys)
 
-# ── Save category master (always persists, independent of silver append) ──────
+# ── Save category master only when user clicks Append (deferred) ─────────────
 master_cols = _build_master_cols(max_cats_needed)
 master_records = []
 for key, mrow in master_lookup.items():
     record = {c: mrow.get(c, '') for c in master_cols}
     master_records.append(record)
 master_out = pd.DataFrame(master_records, columns=master_cols)
-if len(master_out) > 0:
-    _backup_file(MASTER_PATH)
-    master_out.to_csv(MASTER_PATH, index=False)
 
 listing_df['is_new_for_silver'] = new_businesses_mask
 new_businesses = listing_df[listing_df['is_new_for_silver']].copy()
@@ -290,9 +290,7 @@ col1, col2, col3 = st.columns(3)
 col1.metric("✅ New for silver_v2", len(new_businesses))
 col2.metric("🔄 Already in silver_v2", len(duplicates_for_silver))
 col3.metric("📊 Total in master", len(master_lookup))
-
-if len(master_out) > 0:
-    st.caption(f"`category_master.csv` saved ({len(master_lookup)} entries)")
+st.caption(f"Category master will be saved when you click Append ({len(master_lookup)} entries pending)")
 
 # Phase D: Append new businesses to silver_v2
 st.subheader("Phase D: Append New Businesses to Silver V2")
@@ -319,6 +317,11 @@ else:
             sb = _backup_file(SILVER_V2_PATH)
             if lb: st.caption(f"Listing backup: `{os.path.basename(lb)}`")
             if sb: st.caption(f"Silver backup: `{os.path.basename(sb)}`")
+
+            # Save category master (only on explicit user action)
+            if len(master_out) > 0:
+                _backup_file(MASTER_PATH)
+                master_out.to_csv(MASTER_PATH, index=False)
 
             # Save updated listing CSV (drop helper columns)
             out_listing = listing_df.drop(columns=['is_new_for_silver'], errors='ignore')

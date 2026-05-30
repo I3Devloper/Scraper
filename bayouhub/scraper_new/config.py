@@ -5,7 +5,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PARENT_DIR = os.path.dirname(SCRIPT_DIR)
 ROOT_DIR = os.path.dirname(PARENT_DIR)
 
-load_dotenv(os.path.join(ROOT_DIR, '.env'))
+load_dotenv(os.path.join(ROOT_DIR, '.env'), override=True)
 
 # Initialize logging when config is loaded
 try:
@@ -15,9 +15,15 @@ except Exception:
     pass  # Logging init is optional if config loaded before logging_config is available
 
 # ── Yelp Fusion API (used by no-website enricher) ───────────────────────────
-# Load from .env — only keep the first valid key
-_yelp_key = (os.getenv("YELP_API_KEY") or "").strip()
-YELP_API_KEYS = [_yelp_key] if _yelp_key else []
+# Load all available keys from .env so no_website_enricher's built-in
+# round-robin rotation actually has multiple keys to rotate through.
+YELP_API_KEYS = [
+    k for k in (
+        (os.getenv("YELP_API_KEY") or "").strip(),
+        (os.getenv("YELP_API_KEY_2") or "").strip(),
+        (os.getenv("YELP_API_KEY_3") or "").strip(),
+    ) if k
+]
 
 # ── LLM Provider: OpenRouter ─────────────────────────────────────────────────
 OPENROUTER_API_KEY = (os.getenv("OPENROUTER_API_KEY") or "").strip()
@@ -25,12 +31,12 @@ OPENROUTER_API_KEY_2 = (os.getenv("OPENROUTER_API_KEY_2") or "").strip()
 OPENROUTER_API_KEYS = [k for k in [OPENROUTER_API_KEY, OPENROUTER_API_KEY_2] if k]
 
 OPENROUTER_MODELS = [
-    "nvidia/nemotron-3-super-120b-a12b:free",
-    "z-ai/glm-4.5-air:free",
-    "google/gemini-2.0-flash-exp:free",
+    "google/gemini-2.0-flash-lite:free",
     "meta-llama/llama-3.3-70b-instruct:free",
-    "openrouter/owl-alpha",
+    "qwen/qwen3-8b:free",
+    "microsoft/phi-4-reasoning-plus:free",
     "mistralai/mistral-7b-instruct:free",
+    "google/gemini-2.0-flash-exp:free",
 ]
 
 # ── LLM Provider: Groq ───────────────────────────────────────────────────────
@@ -96,6 +102,31 @@ FAILED_CSV = os.path.join(SILVER_DIR, 'scrape_failed_rows.csv')
 ERROR_RETRY_CSV = os.path.join(SILVER_DIR, 'error_retry.csv')
 ANALYTICS_FILE = os.path.join(SILVER_DIR, 'analytics.json')
 SOCIALS_CSV = os.path.join(SILVER_DIR, 'socials.csv')
+
+# ── Shared skip-domain list (single source of truth for scraper, layer2, firecrawl) ──
+DIRECTORY_SKIP_DOMAINS = [
+    'yellowpages.com', 'manta.com', 'bbb.org',
+    'chamberofcommerce.com', 'superpages.com', 'merchantcircle.com',
+    'citysearch.com', 'angi.com', 'thumbtack.com', 'bizjournals.com',
+    'hotfrog.com', 'cylex.us.com', 'infobel.com', 'tupalo.com',
+    'lafayettetravel.com', 'restaurantji.com', 'local.yahoo.com',
+    'usarestaurants.info', 'findglocal.com', 'edan.io',
+    'res-menu.net', 'cybo.com', 'menu-res.com', 'menupix.com',
+    'goto-restaurants.com', 'hey-restaurants.com', 'allbiz.com',
+    'mymenuweb.com', 'mapquest.com',
+    'google.com', 'duckduckgo.com', 'bing.com', 'yahoo.com',
+    'wheree.com', 'menu-world.com', 'menu-world.org',
+    'restaurantguru.com', 'restaurantjump.com', 'restaurantnearme.com',
+    'restaurant360.com', 'restaurant-near-me.com',
+    'doordash.com', 'order.online', 'ubereats.com', 'grubhub.com',
+    'seamless.com', 'postmates.com', 'menufy.com', 'ezcater.com',
+    'tripadvisor.com', 'foursquare.com',
+    'macaronikid.com', 'zoominfo.com', 'groupon.com', 'opentable.com',
+    'yellowbook.com', 'dexknows.com', 'local.com', 'whitepages.com',
+    'yelp.com',
+    'facebook.com', 'instagram.com', 'twitter.com', 'x.com',
+    'linkedin.com', 'tiktok.com', 'pinterest.com', 'youtube.com',
+]
 
 # --- Browser configuration ---
 def _find_chrome():

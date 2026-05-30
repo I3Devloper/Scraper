@@ -9,32 +9,8 @@ from logging_config import get_logger
 
 logger = get_logger("firecrawl")
 
-from config import FIRECRAWL_BASE_URL, FIRECRAWL_API_KEY
+from config import FIRECRAWL_BASE_URL, FIRECRAWL_API_KEY, DIRECTORY_SKIP_DOMAINS as SKIP_DOMAINS
 from analytics import record_browser_run
-
-SKIP_DOMAINS = [
-    'yelp.com', 'mapquest.com', 'facebook.com', 'instagram.com',
-    'yellowpages.com', 'manta.com', 'linkedin.com',
-    'chamberofcommerce.com', 'bbb.org', 'superpages.com',
-    'merchantcircle.com', 'citysearch.com', 'angi.com', 'thumbtack.com',
-    'bizjournals.com', 'hotfrog.com', 'cylex.us.com', 'infobel.com',
-    'tupalo.com', 'restaurantji.com', 'local.yahoo.com',
-    'usarestaurants.info', 'findglocal.com', 'edan.io',
-    'res-menu.net', 'cybo.com', 'menu-res.com', 'menupix.com',
-    'goto-restaurants.com', 'hey-restaurants.com', 'allbiz.com',
-    'mymenuweb.com',
-    # Search engines / portal loops
-    'google.com', 'duckduckgo.com', 'bing.com', 'yahoo.com',
-    # New directory/aggregator sites
-    'wheree.com', 'menu-world.com', 'menu-world.org',
-    'restaurantguru.com', 'restaurantjump.com', 'restaurantnearme.com',
-    'restaurant360.com', 'restaurant-near-me.com',
-    # Delivery / ordering platforms
-    'doordash.com', 'order.online', 'ubereats.com', 'grubhub.com',
-    'seamless.com', 'postmates.com', 'menufy.com', 'ezcater.com',
-    # Review / travel aggregators
-    'tripadvisor.com', 'foursquare.com',
-]
 
 
 def _is_directory_site(url: str) -> bool:

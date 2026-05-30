@@ -1,1 +1,35 @@
-{"date": "2026-05-27", "count": 3}
+{
+  "version": 2,
+  "keys": {
+    "4a5992e0ec59": {
+      "key_label": "KEY_1",
+      "daily": {
+        "2026-05-30": 101
+      },
+      "monthly": {
+        "2026-05-30": 101
+      },
+      "exhausted_until": null
+    },
+    "3da445f52f56": {
+      "key_label": "KEY_2",
+      "daily": {
+        "2026-05-30": 96
+      },
+      "monthly": {
+        "2026-05-30": 96
+      },
+      "exhausted_until": null
+    },
+    "55d1a3f28d0e": {
+      "key_label": "KEY_3",
+      "daily": {
+        "2026-05-30": 114
+      },
+      "monthly": {
+        "2026-05-30": 114
+      },
+      "exhausted_until": null
+    }
+  }
+}

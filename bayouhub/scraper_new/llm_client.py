@@ -469,16 +469,17 @@ def generate_no_website_descriptions(title: str, address: str, context: dict) ->
     if not yelp_context.strip():
         return {'short_description': 'N/A', 'long_description': 'N/A'}
 
-    full_prompt = NO_WEBSITE_PROMPT.format(title=title, address=address, yelp_context=yelp_context)
+    system = NO_WEBSITE_PROMPT.format(title=title, address=address, yelp_context="[see user message]")
+    user_content = yelp_context
 
     # Phase 1: OpenRouter (skip if provider dead)
     if _is_openrouter_alive():
-        result = _try_models(OPENROUTER_MODELS, full_prompt, system_prompt=full_prompt, title=title, address=address)
+        result = _try_models(OPENROUTER_MODELS, user_content, system_prompt=system, title=title, address=address)
         if result:
             return result
 
     # Phase 2: Groq fallback
-    result = _try_models(GROQ_MODELS, full_prompt, system_prompt=full_prompt, title=title, address=address)
+    result = _try_models(GROQ_MODELS, user_content, system_prompt=system, title=title, address=address)
     if result:
         return result
 
@@ -493,18 +494,16 @@ def generate_ddg_only_descriptions(title: str, address: str, search_context: str
     # Truncate to avoid 413
     search_context = _truncate_context(search_context, max_chars=4000)
 
-    full_prompt = DDG_ONLY_PROMPT.format(
-        title=title, address=address, search_context=search_context
-    )
+    system = DDG_ONLY_PROMPT.format(title=title, address=address, search_context="[see user message]")
 
     # Phase 1: OpenRouter (skip if provider dead)
     if _is_openrouter_alive():
-        result = _try_models(OPENROUTER_MODELS, full_prompt, system_prompt=full_prompt, title=title, address=address)
+        result = _try_models(OPENROUTER_MODELS, search_context, system_prompt=system, title=title, address=address)
         if result:
             return result
 
     # Phase 2: Groq fallback
-    result = _try_models(GROQ_MODELS, full_prompt, system_prompt=full_prompt, title=title, address=address)
+    result = _try_models(GROQ_MODELS, search_context, system_prompt=system, title=title, address=address)
     if result:
         return result
 
@@ -599,16 +598,15 @@ def _try_models(models: list, context: str, system_prompt: str = None, title: st
         _throttle_model(model)
 
         start = time.time()
-        # Groq models have smaller context windows — truncate aggressively
-        if model in GROQ_MODELS:
-            context = _truncate_context(context, max_chars=2000)
+        # Groq models have smaller context windows — truncate aggressively (use local copy)
+        model_context = _truncate_context(context, max_chars=2000) if model in GROQ_MODELS else context
 
         try:
             response = client.chat.completions.create(
                 model=model,
                 messages=[
                     {"role": "system", "content": prompt_text},
-                    {"role": "user", "content": context}
+                    {"role": "user", "content": model_context}
                 ],
                 response_format={"type": "json_object"},
                 timeout=30,
@@ -702,7 +700,7 @@ def _try_models(models: list, context: str, system_prompt: str = None, title: st
                             model=model,
                             messages=[
                                 {"role": "system", "content": prompt_text},
-                                {"role": "user", "content": context}
+                                {"role": "user", "content": model_context}
                             ],
                             response_format={"type": "json_object"},
                             timeout=30,

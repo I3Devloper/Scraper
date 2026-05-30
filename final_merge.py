@@ -34,7 +34,9 @@ def _extract_categories(row):
 
 
 def _set_categories(row_dict, categories):
-    for i in range(1, 6):
+    # Write all categories up to however many exist (not capped at 5)
+    max_cats = max(len(categories), 5)
+    for i in range(1, max_cats + 1):
         row_dict[f"{CATEGORY_COL_PREFIX}{i}"] = ''
     for i, cat in enumerate(categories, start=1):
         row_dict[f"{CATEGORY_COL_PREFIX}{i}"] = cat
@@ -121,6 +123,10 @@ else:
 
 # Phase D: Merge
 st.subheader("Phase D: Merge & Build")
+
+if not st.button("▶️ Run Final Merge", type="primary"):
+    st.info("Click **Run Final Merge** to build `cleaned_final.csv`.")
+    st.stop()
 
 merged_rows = []
 found_in_listing = 0

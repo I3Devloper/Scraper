@@ -17,6 +17,7 @@ import time
 import signal
 import re
 import logging
+import threading
 import requests
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -54,7 +55,13 @@ SILVER_V2_PATH = os.path.join(PROJECT_ROOT, 'data', 'silver', 'new_testing_silve
 sys.path.insert(0, WEB_SCRAPING_DIR)
 sys.path.insert(0, PROJECT_ROOT)
 
-from rate_limiter import get_yelp_usage, increment_yelp_calls, yelp_calls_remaining, DAILY_LIMIT
+from rate_limiter import (
+    get_yelp_usage,
+    yelp_calls_remaining,
+    DAILY_LIMIT,
+    YelpKeyPool,
+    billing_period_info,
+)
 from master_merger import merge_with_master
 from silver_appender import append_to_silver
 
@@ -111,21 +118,60 @@ CITY_COORDINATES = {
     'Ruston':          (32.5324, -92.6357),
 }
 
-# -- Load Yelp API key --------------------------------------------------------
+# -- Load Yelp API keys -------------------------------------------------------
 from dotenv import load_dotenv
-load_dotenv(os.path.join(PROJECT_ROOT, '.env'))
-YELP_API_KEY = (os.getenv("YELP_API_KEY") or "").strip()
+# override=True so the .env file is the source of truth — even if the user has
+# a stale YELP_API_KEY set in their Windows/shell environment from earlier runs,
+# editing .env will actually take effect on the next run.
+load_dotenv(os.path.join(PROJECT_ROOT, '.env'), override=True)
+# YelpKeyPool reads YELP_API_KEY / _2 / _3 from .env and tracks per-key usage
+# via web-Scrapping/yelp_usage.json. The pool is created here so module-level
+# constants stay accessible; run_pipeline() also re-validates that it's non-empty.
+YELP_POOL = YelpKeyPool.from_env(env_path=os.path.join(PROJECT_ROOT, '.env'))
+# Backwards-compat: a few helpers still expect a single key string
+YELP_API_KEY = YELP_POOL.all_keys[0][0] if not YELP_POOL.empty else ""
+
+# -- Tunables -----------------------------------------------------------------
+# Default pagination cap per (city, category) location-search call.  240 was
+# the original cap; 100 is enough for the vast majority of (city, category)
+# combos and saves ~60% of pagination calls on average.  The cap auto-escalates
+# to 240 when the first page is full (50 results) AND the city is large.
+DEFAULT_PAGINATION_CAP = int(os.getenv("YELP_PAGINATION_CAP") or 100)
+ESCALATED_PAGINATION_CAP = 240
+
+# Cities considered "large" for purposes of escalating pagination & radius work.
+# Anything not in this list uses cheaper defaults.
+LARGE_CITIES = {"New Orleans", "Baton Rouge", "Shreveport", "Lafayette", "Metairie"}
+
+# Empty-combo pruning: if a category returned 0 results in this many cities,
+# skip it for the remaining (smaller) cities.
+EMPTY_PRUNE_THRESHOLD = int(os.getenv("YELP_EMPTY_PRUNE_THRESHOLD") or 3)
 
 # -- TUI Helpers --------------------------------------------------------------
 class PipelineTUI:
-    """Flicker-free terminal UI with scrollable log and fixed layout."""
+    """Flicker-free terminal UI with scrollable log and persistent keybind help.
 
-    # Fixed layout: header(3) + stats(8) + progress(3) + log(remaining) + footer(3)
+    Scrolling stays responsive even during long HTTP fetches because input is
+    handled on a background daemon thread (Windows / msvcrt).  On other
+    platforms the thread no-ops and the UI is still readable, just non-scrollable.
+    """
+
+    # Fixed layout: header(3) + stats(11) + progress(3) + log(remaining) + footer(4)
     HEADER_H   = 3
-    MIDDLE_H   = 8
+    MIDDLE_H   = 11
     PROGRESS_H = 3
-    FOOTER_H   = 3
+    FOOTER_H   = 4
     RESERVED   = HEADER_H + MIDDLE_H + PROGRESS_H + FOOTER_H + 4  # borders + gaps
+
+    # Keybinds shown in the footer.  Single source of truth.
+    KEYBINDS = (
+        "[bold]↑/↓[/bold] line  "
+        "[bold]PgUp/PgDn[/bold] page  "
+        "[bold]Home/End[/bold] top/bottom  "
+        "[bold]Space/Enter[/bold] resume live  "
+        "[bold]q[/bold] quit  "
+        "[bold]Ctrl+C[/bold] pause"
+    )
 
     def __init__(self):
         self.console = Console()
@@ -134,6 +180,12 @@ class PipelineTUI:
         self.scroll_top = 0      # top index of visible window
         self.scroll_mode = 'auto'  # 'auto' or 'manual'
         self.state = {}
+
+        # Keyboard listener (Windows only, daemon thread)
+        self._kb_thread = None
+        self._kb_stop = threading.Event()
+        self._kb_lock = threading.Lock()
+        self._quit_requested = False
 
         # Progress bar (used inside the layout)
         self.progress = Progress(
@@ -159,6 +211,7 @@ class PipelineTUI:
             vertical_overflow="crop",
         )
         self.live.start()
+        self._start_keyboard_thread()
 
     def update(self, **kwargs):
         self.state.update(kwargs)
@@ -178,66 +231,140 @@ class PipelineTUI:
             "SKIP":  "magenta",
         }
         style = styles.get(level, "white")
-        self.logs.append(f"[{style}]{ts}[/{style}]  {msg}")
+        with self._kb_lock:
+            self.logs.append(f"[{style}]{ts}[/{style}]  {msg}")
+            if self.scroll_mode == 'auto':
+                visible = max(1, self._visible_lines())
+                if len(self.logs) > self.scroll_top + visible:
+                    self.scroll_top = max(0, len(self.logs) - visible)
         # Also write to standard logging so messages persist to files/SQLite
         log_map = {"INFO": logging.INFO, "OK": logging.INFO, "WARN": logging.WARNING, "ERROR": logging.ERROR, "SKIP": logging.INFO}
         logging.getLogger("lascraper.pipeline").log(log_map.get(level, logging.INFO), msg)
-        if self.scroll_mode == 'auto':
-            visible = max(1, self._visible_lines())
-            if len(self.logs) > self.scroll_top + visible:
-                self.scroll_top = max(0, len(self.logs) - visible)
         if self.live:
             self.live.update(self._build_layout())
 
     def stop(self):
+        self._kb_stop.set()
+        if self._kb_thread is not None:
+            self._kb_thread.join(timeout=0.5)
+            self._kb_thread = None
         if self.live:
             self.live.stop()
             self.live = None
 
+    @property
+    def quit_requested(self):
+        return self._quit_requested
+
     def handle_input(self):
-        """Non-blocking keyboard input for log scrolling (Windows)."""
+        """Compatibility shim — kept so older call sites still work.
+
+        With the keyboard thread running on Windows, this is a no-op.
+        On non-Windows platforms it remains a no-op (no terminal input).
+        """
+        return None
+
+    # -- Keyboard thread (Windows / msvcrt) ------------------------------
+    def _start_keyboard_thread(self):
         if sys.platform != 'win32':
             return
         try:
+            import msvcrt  # noqa: F401  (verify availability)
+        except ImportError:
+            return
+        self._kb_thread = threading.Thread(
+            target=self._kb_loop, daemon=True, name="lascraper-tui-kb"
+        )
+        self._kb_thread.start()
+
+    def _kb_loop(self):
+        try:
             import msvcrt
-            if not msvcrt.kbhit():
-                return
-            key = msvcrt.getch()
+        except ImportError:
+            return
+        while not self._kb_stop.is_set():
+            try:
+                if msvcrt.kbhit():
+                    key = msvcrt.getch()
+                    self._process_key(msvcrt, key)
+                else:
+                    # ~25 Hz poll; cheap and responsive
+                    time.sleep(0.04)
+            except Exception:
+                # Never let a key-handling error kill the listener
+                time.sleep(0.1)
+
+    def _process_key(self, msvcrt, key):
+        with self._kb_lock:
             visible = self._visible_lines()
             total = len(self.logs)
-            if key == b'\xe0':
-                arrow = msvcrt.getch()
-                if arrow == b'H':  # Up
+            max_scroll = max(0, total - visible)
+
+            if key in (b'\xe0', b'\x00'):
+                # Special-key prefix — read the second byte
+                try:
+                    arrow = msvcrt.getch()
+                except Exception:
+                    return
+
+                # Up arrow
+                if arrow == b'H':
                     self.scroll_mode = 'manual'
-                    self.scroll_top = max(0, self.scroll_top - 5)
-                elif arrow == b'P':  # Down
+                    self.scroll_top = max(0, self.scroll_top - 1)
+                # Down arrow
+                elif arrow == b'P':
                     self.scroll_mode = 'manual'
-                    self.scroll_top = min(max(0, total - visible), self.scroll_top + 5)
-                elif arrow == b'K':  # Home (left arrow sends K on some terminals)
+                    new_top = min(max_scroll, self.scroll_top + 1)
+                    self.scroll_top = new_top
+                    if new_top >= max_scroll:
+                        # Reached the bottom — flip back to auto so new logs flow in
+                        self.scroll_mode = 'auto'
+                # PgUp
+                elif arrow == b'I':
+                    self.scroll_mode = 'manual'
+                    self.scroll_top = max(0, self.scroll_top - max(1, visible - 2))
+                # PgDn
+                elif arrow == b'Q':
+                    self.scroll_mode = 'manual'
+                    new_top = min(max_scroll, self.scroll_top + max(1, visible - 2))
+                    self.scroll_top = new_top
+                    if new_top >= max_scroll:
+                        self.scroll_mode = 'auto'
+                # Home
+                elif arrow == b'G':
                     self.scroll_mode = 'manual'
                     self.scroll_top = 0
-                elif arrow == b'M':  # End (right arrow)
+                # End
+                elif arrow == b'O':
                     self.scroll_mode = 'auto'
-                    self.scroll_top = max(0, total - visible)
-            elif key == b'\r':  # Enter
+                    self.scroll_top = max_scroll
+                # Left arrow — small step up (same as Up)
+                elif arrow == b'K':
+                    self.scroll_mode = 'manual'
+                    self.scroll_top = max(0, self.scroll_top - 1)
+                # Right arrow — small step down (same as Down)
+                elif arrow == b'M':
+                    self.scroll_mode = 'manual'
+                    new_top = min(max_scroll, self.scroll_top + 1)
+                    self.scroll_top = new_top
+                    if new_top >= max_scroll:
+                        self.scroll_mode = 'auto'
+            elif key in (b'\r', b' '):
+                # Enter or Space → resume live mode
                 self.scroll_mode = 'auto'
-                self.scroll_top = max(0, total - visible)
-            elif key == b'p':  # Page Up
-                self.scroll_mode = 'manual'
-                self.scroll_top = max(0, self.scroll_top - visible)
-            elif key == b'n':  # Page Down
-                self.scroll_mode = 'manual'
-                self.scroll_top = min(max(0, total - visible), self.scroll_top + visible)
-            elif key == b'h':  # Home
-                self.scroll_mode = 'manual'
-                self.scroll_top = 0
-            elif key == b'e':  # End (auto-scroll)
-                self.scroll_mode = 'auto'
-                self.scroll_top = max(0, total - visible)
-            if self.live:
+                self.scroll_top = max_scroll
+            elif key in (b'q', b'Q'):
+                self._quit_requested = True
+            # Ctrl+C is delivered to the process via the signal handler;
+            # msvcrt.getch returns b'\x03' here too, but ignoring it lets
+            # Python's signal mechanism handle the actual SIGINT.
+
+        # Trigger a re-render outside the lock
+        if self.live:
+            try:
                 self.live.update(self._build_layout())
-        except Exception:
-            pass
+            except Exception:
+                pass
 
     def print_summary(self, state):
         self.console.print()
@@ -283,7 +410,7 @@ class PipelineTUI:
         # Scrollable log
         layout["log"].update(self._log_panel())
 
-        # Footer: status bar
+        # Footer: status bar + keybind help
         layout["footer"].update(self._footer_panel())
 
         return layout
@@ -311,44 +438,81 @@ class PipelineTUI:
         table.add_row("Businesses",  str(s.get("businesses_found", 0)))
         table.add_row("New to Silver", str(s.get("new_to_silver", 0)))
         table.add_row("Silver Rows",   str(s.get("silver_rows", 0)))
-        table.add_row("API Today",     f"{s.get('api_count', 0)} / {s.get('daily_limit', 0)}")
+
+        # Per-key Yelp usage (Phase 4)
+        pool_status = s.get("pool_status") or []
+        if pool_status:
+            for ks in pool_status:
+                flag = " [red]EXHAUSTED[/red]" if ks.get("exhausted") else ""
+                table.add_row(
+                    f"Yelp {ks['label']}",
+                    f"{ks['daily_used']}/{ks['daily_limit']}d  •  "
+                    f"{ks['monthly_used']}/{ks['monthly_limit']}m{flag}",
+                )
+        else:
+            table.add_row("API Today",     f"{s.get('api_count', 0)} / {s.get('daily_limit', 0)}")
+
+        soft_cap = s.get("soft_cap")
+        soft_cap_used = s.get("soft_cap_used")
+        if soft_cap is not None:
+            table.add_row(
+                "Pacing",
+                f"{soft_cap_used or 0}/{soft_cap} calls today (soft cap)",
+            )
+
         return Panel(table, title="[dim]Stats[/dim]", border_style="dim")
 
     def _log_panel(self):
         visible = self._visible_lines()
-        if not self.logs:
+        with self._kb_lock:
+            total = len(self.logs)
+            top = max(0, min(self.scroll_top, max(0, total - visible)))
+            end = min(top + visible, total)
+            window = self.logs[top:end] if total > 0 else []
+            mode = self.scroll_mode
+
+        if not window:
             inner = Text("Waiting for activity...", style="dim")
         else:
-            end = min(self.scroll_top + visible, len(self.logs))
-            window = self.logs[self.scroll_top:end]
             inner = Text.from_markup("\n".join(window))
 
-        total = len(self.logs)
-        end = min(self.scroll_top + visible, total)
-        bar = self._scrollbar(self.scroll_top, visible, total)
-        mode_indicator = "[yellow][SCROLL][/yellow] " if self.scroll_mode == 'manual' else ""
-        return Panel(inner, title=f"[dim]{mode_indicator}Log ({self.scroll_top+1}-{end}/{total})[/dim] {bar}",
-                     border_style="dim", padding=(0, 1))
+        # Scroll badge — green when live, yellow when frozen
+        if mode == 'auto':
+            badge = "[bold green]● LIVE[/bold green]"
+            border = "green"
+        else:
+            badge = "[bold yellow]⏸ FROZEN[/bold yellow]"
+            border = "yellow"
+
+        bar = self._scrollbar(top, visible, total)
+        title = f"{badge}  Log [dim]{top+1}-{end}/{total}[/dim] {bar}"
+        return Panel(inner, title=title, border_style=border, padding=(0, 1))
 
     @staticmethod
     def _scrollbar(top, visible, total):
-        """Return a small visual scrollbar indicator."""
+        """A 12-cell vertical scrollbar with up/down hint glyphs."""
         if total <= visible:
             return ""
         pct = top / max(1, total - visible)
-        h = 10
-        filled = int(pct * (h - 1))
-        bar_chars = ""
+        h = 12
+        filled = int(round(pct * (h - 1)))
+        chars = []
         for i in range(h):
             if i == filled:
-                bar_chars += "█"
+                chars.append("█")
             else:
-                bar_chars += "░"
-        return f"[dim]│{bar_chars}│[/dim]"
+                chars.append("░")
+        bar = "".join(chars)
+        # Up-arrow if more above, down-arrow if more below
+        up = "▲" if top > 0 else " "
+        down = "▼" if (top + visible) < total else " "
+        return f"[dim]{up}│{bar}│{down}[/dim]"
 
     def _footer_panel(self):
         status = self.state.get("status_msg", "[dim]Initializing...[/dim]")
-        return Panel(status, border_style="dim", padding=(0, 1))
+        # Two lines: dynamic status on top, persistent keybinds underneath.
+        body = Text.from_markup(f"{status}\n[dim]{self.KEYBINDS}[/dim]")
+        return Panel(body, border_style="dim", padding=(0, 1))
 
 
 # -- Category Hierarchy -------------------------------------------------------
@@ -450,10 +614,20 @@ def format_business(info, log_func=None):
 
 
 # -- Yelp API Fetch -----------------------------------------------------------
-def fetch_businesses(location, category_alias, api_key, log_func=None):
-    """Fetch businesses from Yelp API for one city + one category. Returns list of dicts."""
+def _fetch_by_location(location, category_alias, pool, log_func=None, max_results=None):
+    """Location-based Yelp fetch using a YelpKeyPool.
+
+    Returns ``(results, api_calls)`` on success, ``(None, api_calls)`` on a
+    fatal error (401, all keys exhausted, network failure with no progress).
+    The caller decides how to handle the ``None`` result.
+
+    On a 429 the current key is marked exhausted via ``pool.handle_429`` and
+    the next available key is acquired; pagination continues with that key.
+    """
+    if max_results is None:
+        max_results = DEFAULT_PAGINATION_CAP
+
     url = 'https://api.yelp.com/v3/businesses/search'
-    headers = {'Authorization': f'Bearer {api_key}'}
     params = {
         'term': '',
         'location': location,
@@ -463,11 +637,20 @@ def fetch_businesses(location, category_alias, api_key, log_func=None):
 
     offset = 0
     results = []
-    hard_limit = 240
     api_calls = 0
+
+    # Pick the current key once per page; rotate inside the loop on 429
+    acquired = pool.acquire()
+    if acquired is None:
+        if log_func:
+            log_func(f'All Yelp keys exhausted before {location}/{category_alias}', 'WARN')
+        return None, 0
+    api_key, key_label = acquired
 
     while True:
         params['offset'] = offset
+        headers = {'Authorization': f'Bearer {api_key}'}
+
         try:
             response = requests.get(url, headers=headers, params=params, timeout=30)
         except requests.RequestException as e:
@@ -476,20 +659,36 @@ def fetch_businesses(location, category_alias, api_key, log_func=None):
             break
 
         api_calls += 1
-        increment_yelp_calls(1)
+        # We always charge the call against the key, then react to status.
+        pool.record_call(api_key)
 
         if response.status_code == 401:
             if log_func:
-                log_func('Yelp API key invalid (401). Pipeline stopped.', 'ERROR')
-            return None, api_calls
+                log_func(f'Yelp key {key_label} invalid (401). Marking dead.', 'ERROR')
+            # Treat as exhausted-forever for this period — try next key
+            from datetime import datetime as _dt, timezone as _tz
+            pool.mark_exhausted(api_key, until=_dt.now(_tz.utc).replace(year=_dt.now(_tz.utc).year + 1))
+            nxt = pool.acquire()
+            if nxt is None:
+                return None, api_calls
+            api_key, key_label = nxt
+            continue
         elif response.status_code == 429:
+            until = pool.handle_429(api_key, response)
             if log_func:
-                log_func('Yelp API rate limited (429). Will retry after midnight.', 'WARN')
-            return None, api_calls
+                log_func(f'Yelp 429 on key {key_label} ({location}/{category_alias}). '
+                         f'Marked exhausted until {until.isoformat(timespec="minutes")}.', 'WARN')
+            nxt = pool.acquire()
+            if nxt is None:
+                if log_func:
+                    log_func('All Yelp keys exhausted.', 'WARN')
+                return None, api_calls
+            api_key, key_label = nxt
+            # Retry the same offset with the new key
+            continue
         elif response.status_code != 200:
             if log_func:
-                body = response.text[:300]
-                log_func(f'Yelp API error {response.status_code} for {location}/{category_alias}: {body}', 'ERROR')
+                log_func(f'Yelp API error {response.status_code} for {location}/{category_alias}', 'ERROR')
             break
 
         data = response.json()
@@ -521,10 +720,11 @@ def fetch_businesses(location, category_alias, api_key, log_func=None):
             break
 
         offset += params['limit']
+        # Yelp returns at most 240 results across pagination; offset 200 needs limit=40
         if offset == 200:
             params['limit'] = 40
 
-        if len(results) >= hard_limit:
+        if len(results) >= max_results:
             break
 
         if offset >= 240:
@@ -535,10 +735,13 @@ def fetch_businesses(location, category_alias, api_key, log_func=None):
     return results, api_calls
 
 
-def _fetch_radius_quadrant(location, category_alias, api_key, lat, lng, radius, log_func=None):
-    """Fetch businesses using lat/lng + radius search. Returns (results, api_calls)."""
+def _fetch_radius_quadrant(location, category_alias, pool, lat, lng, radius, log_func=None, max_results=None):
+    """Lat/lng + radius search using the YelpKeyPool.  Returns (results, api_calls)."""
+    if max_results is None:
+        # Quadrant searches are auxiliary — keep them cheaper than the main search
+        max_results = max(100, DEFAULT_PAGINATION_CAP)
+
     url = 'https://api.yelp.com/v3/businesses/search'
-    headers = {'Authorization': f'Bearer {api_key}'}
     params = {
         'term': '',
         'latitude': lat,
@@ -552,19 +755,46 @@ def _fetch_radius_quadrant(location, category_alias, api_key, lat, lng, radius, 
     offset = 0
     results = []
     api_calls = 0
-    hard_limit = 1000
+
+    acquired = pool.acquire()
+    if acquired is None:
+        if log_func:
+            log_func(f'All Yelp keys exhausted before radius {location}/{category_alias}', 'WARN')
+        return [], 0
+    api_key, key_label = acquired
 
     while True:
         params['offset'] = offset
+        headers = {'Authorization': f'Bearer {api_key}'}
         try:
             response = requests.get(url, headers=headers, params=params, timeout=30)
         except requests.RequestException:
             break
 
         api_calls += 1
-        increment_yelp_calls(1)
+        pool.record_call(api_key)
 
-        if response.status_code != 200:
+        if response.status_code == 429:
+            until = pool.handle_429(api_key, response)
+            if log_func:
+                log_func(f'Radius 429 on key {key_label} ({location}/{category_alias}). '
+                         f'Switching keys (exhausted until {until.isoformat(timespec="minutes")}).', 'WARN')
+            nxt = pool.acquire()
+            if nxt is None:
+                return results, api_calls
+            api_key, key_label = nxt
+            continue
+        elif response.status_code == 401:
+            if log_func:
+                log_func(f'Radius 401 on key {key_label} — marking dead, switching.', 'ERROR')
+            from datetime import datetime as _dt, timezone as _tz
+            pool.mark_exhausted(api_key, until=_dt.now(_tz.utc).replace(year=_dt.now(_tz.utc).year + 1))
+            nxt = pool.acquire()
+            if nxt is None:
+                return results, api_calls
+            api_key, key_label = nxt
+            continue
+        elif response.status_code != 200:
             if log_func:
                 body = response.text[:200]
                 log_func(f'Radius search error {response.status_code} for {location}/{category_alias}: {body}', 'ERROR')
@@ -602,7 +832,7 @@ def _fetch_radius_quadrant(location, category_alias, api_key, lat, lng, radius, 
         if offset == 200:
             params['limit'] = 40
 
-        if len(results) >= hard_limit:
+        if len(results) >= max_results:
             break
 
         if offset >= 240:
@@ -613,124 +843,107 @@ def _fetch_radius_quadrant(location, category_alias, api_key, lat, lng, radius, 
     return results, api_calls
 
 
-def fetch_businesses(location, category_alias, api_key, log_func=None):
-    """Fetch businesses from Yelp API for one city + one category. Returns list of dicts."""
-    results, api_calls = _fetch_by_location(location, category_alias, api_key, log_func)
+def fetch_businesses(location, category_alias, pool, log_func=None):
+    """Fetch businesses for one (city, category) using the YelpKeyPool.
+
+    Strategy (Phase 2 — fewer calls per combo):
+      1. Location-based search with a default cap of ``DEFAULT_PAGINATION_CAP`` (100).
+         If the first page is full AND the city is "large", escalate the cap to 240.
+      2. If we hit the escalated cap and the city has known coordinates, expand
+         with a *radius search*.  Default to 2 quadrants (NE + SW); only escalate
+         to all 4 if the first quadrant adds significant unique results.
+
+    Worst-case calls/combo drops from ~25 (5 pages × 1 + 5 pages × 4 quadrants)
+    to ~10 in the typical case (2 pages × 1 + 2 quadrants × 2 pages).
+    """
+    is_large_city = location in LARGE_CITIES
+
+    # ----- Stage 1: location search with low cap -------------------------
+    results, api_calls = _fetch_by_location(
+        location, category_alias, pool, log_func,
+        max_results=DEFAULT_PAGINATION_CAP,
+    )
 
     if results is None:
         return None, api_calls
 
-    if len(results) >= 240 and location in CITY_COORDINATES:
+    # If we hit the low cap AND city is large, escalate to 240 cap
+    hit_low_cap = len(results) >= DEFAULT_PAGINATION_CAP
+    if hit_low_cap and is_large_city and DEFAULT_PAGINATION_CAP < ESCALATED_PAGINATION_CAP:
         if log_func:
-            log_func(f'{location}/{category_alias}: Hit 240 limit — expanding with radius search', 'WARN')
+            log_func(f'{location}/{category_alias}: hit {DEFAULT_PAGINATION_CAP} cap, escalating to {ESCALATED_PAGINATION_CAP}', 'INFO')
+        more, more_calls = _fetch_by_location(
+            location, category_alias, pool, log_func,
+            max_results=ESCALATED_PAGINATION_CAP,
+        )
+        api_calls += more_calls
+        if more is not None:
+            seen = {b['id'] for b in results}
+            for b in more:
+                if b['id'] not in seen:
+                    results.append(b)
+                    seen.add(b['id'])
+
+    # ----- Stage 2: radius expansion only if escalated cap saturated -----
+    if len(results) >= ESCALATED_PAGINATION_CAP and location in CITY_COORDINATES:
+        if log_func:
+            log_func(f'{location}/{category_alias}: hit {ESCALATED_PAGINATION_CAP} cap — adaptive radius search', 'WARN')
         lat, lng = CITY_COORDINATES[location]
         offset_deg = 0.04
-        quadrants = [
+        # Adaptive: probe 2 quadrants first; only run 4 if the first probe
+        # adds significant unique results (>= 20).
+        probe_quadrants = [
             (lat + offset_deg, lng + offset_deg, 'NE'),
+            (lat - offset_deg, lng - offset_deg, 'SW'),
+        ]
+        full_quadrants = [
             (lat + offset_deg, lng - offset_deg, 'NW'),
             (lat - offset_deg, lng + offset_deg, 'SE'),
-            (lat - offset_deg, lng - offset_deg, 'SW'),
         ]
         seen_ids = {b['id'] for b in results}
         radius_calls = 0
-        for q_lat, q_lng, q_name in quadrants:
+
+        # Probe pass
+        first_probe_added = 0
+        for q_lat, q_lng, q_name in probe_quadrants:
             q_results, q_calls = _fetch_radius_quadrant(
-                location, category_alias, api_key, q_lat, q_lng, 4000, log_func
+                location, category_alias, pool, q_lat, q_lng, 4000, log_func,
+                max_results=DEFAULT_PAGINATION_CAP,
             )
             radius_calls += q_calls
+            added_here = 0
             for biz in q_results:
                 if biz['id'] not in seen_ids:
                     seen_ids.add(biz['id'])
                     results.append(biz)
+                    added_here += 1
+            if q_name == 'NE':
+                first_probe_added = added_here
             if log_func:
-                log_func(f'  Radius {q_name}: {len(q_results)} found, {len(results)} total unique', 'INFO')
+                log_func(f'  Radius {q_name}: {len(q_results)} found, {added_here} new, {len(results)} total unique', 'INFO')
+
+        # Escalate to remaining quadrants only if probe was productive
+        if first_probe_added >= 20:
+            for q_lat, q_lng, q_name in full_quadrants:
+                q_results, q_calls = _fetch_radius_quadrant(
+                    location, category_alias, pool, q_lat, q_lng, 4000, log_func,
+                    max_results=DEFAULT_PAGINATION_CAP,
+                )
+                radius_calls += q_calls
+                added_here = 0
+                for biz in q_results:
+                    if biz['id'] not in seen_ids:
+                        seen_ids.add(biz['id'])
+                        results.append(biz)
+                        added_here += 1
+                if log_func:
+                    log_func(f'  Radius {q_name}: {len(q_results)} found, {added_here} new, {len(results)} total unique', 'INFO')
+        elif log_func:
+            log_func(f'  Radius probe added only {first_probe_added} unique — skipping NW/SE quadrants', 'INFO')
+
         api_calls += radius_calls
         if log_func:
             log_func(f'{location}/{category_alias}: Radius search complete — {len(results)} total businesses', 'OK')
-
-    return results, api_calls
-
-
-def _fetch_by_location(location, category_alias, api_key, log_func=None):
-    """Original location-based fetch. Returns (results, api_calls) or (None, api_calls) on error."""
-    url = 'https://api.yelp.com/v3/businesses/search'
-    headers = {'Authorization': f'Bearer {api_key}'}
-    params = {
-        'term': '',
-        'location': location,
-        'categories': [category_alias],
-        'limit': 50,
-    }
-
-    offset = 0
-    results = []
-    hard_limit = 240
-    api_calls = 0
-
-    while True:
-        params['offset'] = offset
-        try:
-            response = requests.get(url, headers=headers, params=params, timeout=30)
-        except requests.RequestException as e:
-            if log_func:
-                log_func(f'Network error fetching {location}/{category_alias}: {e}', 'ERROR')
-            break
-
-        api_calls += 1
-        increment_yelp_calls(1)
-
-        if response.status_code == 401:
-            if log_func:
-                log_func('Yelp API key invalid (401). Pipeline stopped.', 'ERROR')
-            return None, api_calls
-        elif response.status_code == 429:
-            if log_func:
-                log_func('Yelp API rate limited (429). Will retry after midnight.', 'WARN')
-            return None, api_calls
-        elif response.status_code != 200:
-            if log_func:
-                log_func(f'Yelp API error {response.status_code} for {location}/{category_alias}', 'ERROR')
-            break
-
-        data = response.json()
-        businesses = data.get('businesses', [])
-
-        if not businesses:
-            break
-
-        for business in businesses:
-            categories_list = [c['title'] for c in business.get('categories', [])]
-            business_info = {
-                'id': business['id'],
-                'business_title': business['name'],
-                'alias': business.get('alias', ''),
-                'categories': categories_list,
-                'address': business['location'].get('address1', ''),
-                'city': business['location'].get('city', ''),
-                'state': business['location'].get('state', ''),
-                'country': business['location'].get('country', ''),
-                'zip_code': business['location'].get('zip_code', ''),
-                'display_address': ', '.join(business['location'].get('display_address', [])),
-                'phone': business.get('phone', ''),
-                'display_phone': business.get('display_phone', ''),
-                'business_website': '',
-            }
-            results.append(business_info)
-
-        if len(businesses) < params['limit']:
-            break
-
-        offset += params['limit']
-        if offset == 200:
-            params['limit'] = 40
-
-        if len(results) >= hard_limit:
-            break
-
-        if offset >= 240:
-            break
-
-        time.sleep(0.2)
 
     return results, api_calls
 
@@ -758,7 +971,7 @@ def build_initial_state():
 
     usage = get_yelp_usage()
     return {
-        'version': 1,
+        'version': 2,
         'started_at': datetime.now().isoformat(),
         'last_updated': datetime.now().isoformat(),
         'status': 'running',
@@ -774,25 +987,130 @@ def build_initial_state():
         'silver_rows_current': max(0, silver_rows),
         'total_businesses_found': 0,
         'total_businesses_new_to_silver': 0,
+        # Phase 2c: per-category counts of how many cities returned 0 results.
+        # Once a category has been 0 in EMPTY_PRUNE_THRESHOLD cities, the
+        # remaining (smaller) cities skip it without an API call.
+        'empty_category_counts': {},
+        # Phase 3 pacing: track soft-cap state across runs so we don't refill
+        # immediately after a paced sleep.
+        'paced_until': None,
         'errors': [],
     }
 
 
-# -- Sleep Until Midnight -----------------------------------------------------
-def sleep_until_midnight(tui):
-    """Sleep until 00:01 next day, updating the TUI with a countdown."""
-    now = datetime.now()
-    tomorrow = (now + timedelta(days=1)).replace(hour=0, minute=1, second=0, microsecond=0)
-    seconds = int((tomorrow - now).total_seconds())
+# -- Sleep / Pacing -----------------------------------------------------------
+def sleep_until_pool_recovery(tui, pool):
+    """Sleep until at least one Yelp key becomes available again.
 
-    tui.log(f'Daily API limit reached. Sleeping until {tomorrow.strftime("%H:%M")} ({seconds // 3600}h {(seconds % 3600) // 60}m)', 'WARN')
+    Uses ``pool.soonest_reset()`` which considers per-key
+    ``exhausted_until`` deadlines, the next UTC midnight (for daily caps),
+    and the billing-period end (for monthly caps).  Falls back to next
+    UTC midnight if the pool can't determine a reset time.
+    """
+    from datetime import datetime as _dt, timezone as _tz
+    now = _dt.now(_tz.utc)
+    target = pool.soonest_reset() if pool else None
+    if target is None:
+        target = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    if target.tzinfo is None:
+        target = target.replace(tzinfo=_tz.utc)
+
+    seconds = max(0, int((target - now).total_seconds()))
+    if seconds <= 0:
+        return
+
+    info = billing_period_info()
+    tui.log(
+        f'All Yelp keys exhausted. Sleeping {seconds // 3600}h {(seconds % 3600) // 60}m '
+        f'until {target.strftime("%Y-%m-%d %H:%M UTC")} '
+        f'(billing period ends {info["end"].date()}, {info["days_left"]}d left).',
+        'WARN',
+    )
 
     while seconds > 0:
-        tui.update(status_msg=f'[yellow]Rate limited -- sleeping {seconds}s until midnight[/yellow]')
+        h = seconds // 3600
+        m = (seconds % 3600) // 60
+        s = seconds % 60
+        tui.update(status_msg=f'[yellow]Rate limited — resuming in {h}h{m:02d}m{s:02d}s[/yellow]')
+        try:
+            tui.handle_input()
+        except Exception:
+            pass
         time.sleep(1)
         seconds -= 1
 
+    tui.log('Sleep window over — checking pool and resuming.', 'OK')
+
+
+# Backwards-compat alias for any leftover call sites; new code should use
+# sleep_until_pool_recovery directly.
+def sleep_until_midnight(tui):
+    """Legacy: sleep until 00:01 next UTC day. Prefer sleep_until_pool_recovery."""
+    from datetime import datetime as _dt, timezone as _tz
+    now = _dt.now(_tz.utc)
+    tomorrow = (now + timedelta(days=1)).replace(hour=0, minute=1, second=0, microsecond=0)
+    seconds = max(0, int((tomorrow - now).total_seconds()))
+    tui.log(
+        f'Sleeping until {tomorrow.strftime("%H:%M UTC")} '
+        f'({seconds // 3600}h {(seconds % 3600) // 60}m)',
+        'WARN',
+    )
+    while seconds > 0:
+        tui.update(status_msg=f'[yellow]Rate limited -- sleeping {seconds}s until midnight UTC[/yellow]')
+        time.sleep(1)
+        seconds -= 1
     tui.log('Midnight reached -- resuming pipeline', 'OK')
+
+
+def compute_daily_soft_cap(pool):
+    """Phase 3 pacing: how many calls we should allow today.
+
+    Given the monthly remaining across all keys and days left in the billing
+    period, compute an averaged daily allowance plus a 10% headroom.  The
+    pacer's aim is to avoid burning the whole monthly bucket in week 1 when
+    there's no daily cap.  Returns ``(soft_cap, monthly_remaining, days_left)``.
+    """
+    if pool is None or pool.empty:
+        return 0, 0, 1
+    monthly_remaining = pool.total_monthly_remaining()
+    info = billing_period_info()
+    days_left = max(1, info["days_left"])
+    soft_cap = int((monthly_remaining / days_left) * 1.1)
+    daily_capacity = pool.total_daily_remaining()
+    if daily_capacity > 0:
+        soft_cap = min(soft_cap, daily_capacity)
+    return max(1, soft_cap), monthly_remaining, days_left
+
+
+def todays_calls_so_far(pool):
+    """Sum of calls made today across all pool keys (UTC)."""
+    if pool is None or pool.empty:
+        return 0
+    return sum(s["daily_used"] for s in pool.status())
+
+
+def sleep_until_next_utc_day(tui, reason="daily soft cap reached"):
+    """Sleep until the next UTC midnight (used by the pacer)."""
+    from datetime import datetime as _dt, timezone as _tz
+    now = _dt.now(_tz.utc)
+    tomorrow = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    seconds = max(0, int((tomorrow - now).total_seconds()))
+    tui.log(
+        f'{reason}. Pacing — sleeping {seconds // 3600}h {(seconds % 3600) // 60}m to next UTC day.',
+        'WARN',
+    )
+    while seconds > 0:
+        h = seconds // 3600
+        m = (seconds % 3600) // 60
+        s = seconds % 60
+        tui.update(status_msg=f'[yellow]Pacing — resuming in {h}h{m:02d}m{s:02d}s[/yellow]')
+        try:
+            tui.handle_input()
+        except Exception:
+            pass
+        time.sleep(1)
+        seconds -= 1
+    tui.log('Pacing window over — resuming pipeline.', 'OK')
 
 
 # -- Main Pipeline ------------------------------------------------------------
@@ -814,9 +1132,9 @@ def run_pipeline(reset=False):
     signal.signal(signal.SIGINT, cleanup)
 
     # -- Validate ---------------------------------------------------------
-    if not YELP_API_KEY:
-        logger.error("YELP_API_KEY not found in .env file")
-        console.print('[bold red]YELP_API_KEY not found in .env file[/bold red]')
+    if YELP_POOL.empty:
+        logger.error("No YELP_API_KEY / _2 / _3 found in .env file")
+        console.print('[bold red]No Yelp API keys found in .env (YELP_API_KEY / _2 / _3)[/bold red]')
         sys.exit(1)
 
     if not os.path.isfile(CATEGORIES_JSON):
@@ -832,9 +1150,35 @@ def run_pipeline(reset=False):
     if not is_resume:
         state = build_initial_state()
 
+    # Migrate old state files that lack new fields
+    state.setdefault('empty_category_counts', {})
+    state.setdefault('paced_until', None)
+
     # Start the TUI immediately -- no pre-start echo spam
     tui.start(state['total_combos'])
     save_state(state)
+
+    # -- Initial Yelp pool diagnostics ------------------------------------
+    info = billing_period_info()
+    tui.log(
+        f'Yelp keys loaded: {YELP_POOL.size}.  Billing period '
+        f'{info["start"].date()} -> {info["end"].date()} '
+        f'({info["days_left"]} days left).',
+        'INFO',
+    )
+    for s in YELP_POOL.status():
+        flag = ' [EXHAUSTED]' if s['exhausted'] else ''
+        tui.log(
+            f"  {s['label']}: {s['daily_used']}/{s['daily_limit']} today, "
+            f"{s['monthly_used']}/{s['monthly_limit']} this period{flag}",
+            'INFO',
+        )
+    soft_cap, monthly_remaining, days_left = compute_daily_soft_cap(YELP_POOL)
+    tui.log(
+        f'Pacing: {monthly_remaining} calls left across pool, {days_left} days left, '
+        f'soft cap today = {soft_cap} calls.',
+        'INFO',
+    )
 
     if is_resume:
         tui.log(f'Resuming from: {state.get("current_city", "start")}', 'INFO')
@@ -846,6 +1190,11 @@ def run_pipeline(reset=False):
     # -- Main loop --------------------------------------------------------
     city_start = state['current_city_index']
     cat_start = state['current_category_index'] if state['current_city_index'] == city_start else 0
+
+    # Pre-compute today's call budget once; it's refreshed on day rollover
+    daily_soft_cap, _, _ = compute_daily_soft_cap(YELP_POOL)
+    today_baseline_calls = todays_calls_so_far(YELP_POOL)
+    pacing_disabled = os.getenv("YELP_DISABLE_PACING", "").strip() == "1"
 
     for city_idx in range(city_start, len(TOP_15_CITIES)):
         city = TOP_15_CITIES[city_idx]
@@ -863,15 +1212,46 @@ def run_pipeline(reset=False):
             state['current_category_index'] = cat_idx
             state['current_category_alias'] = alias
 
-            # -- Check rate limit -------------------------------------
-            usage = get_yelp_usage()
-            if usage.get('count', 0) >= DAILY_LIMIT:
+            # -- Phase 2c: empty-combo pruning ------------------------
+            empty_count = state['empty_category_counts'].get(alias, 0)
+            if empty_count >= EMPTY_PRUNE_THRESHOLD and city not in LARGE_CITIES:
+                tui.log(
+                    f'Skipping {city}/{title} — category empty in {empty_count} prior cities (saved 1 call)',
+                    'SKIP',
+                )
+                state['completed_count'] += 1
                 save_state(state)
-                sleep_until_midnight(tui)
+                continue
+
+            # -- Phase 1c: pool exhaustion check ----------------------
+            if YELP_POOL.acquire() is None:
+                save_state(state)
+                sleep_until_pool_recovery(tui, YELP_POOL)
+                # Refresh pacing after sleep (we crossed a UTC day boundary likely)
+                daily_soft_cap, _, _ = compute_daily_soft_cap(YELP_POOL)
+                today_baseline_calls = todays_calls_so_far(YELP_POOL)
+
+            # -- Phase 3: daily soft cap check ------------------------
+            if not pacing_disabled:
+                used_today = todays_calls_so_far(YELP_POOL) - today_baseline_calls
+                # `used_today` is >= 0 across the same UTC day, but resets when day rolls over
+                if used_today >= daily_soft_cap:
+                    save_state(state)
+                    tui.log(
+                        f'Daily soft cap reached ({used_today}/{daily_soft_cap} pacing calls).  Pausing to next UTC day.',
+                        'INFO',
+                    )
+                    sleep_until_next_utc_day(tui, reason='daily soft cap reached')
+                    daily_soft_cap, _, _ = compute_daily_soft_cap(YELP_POOL)
+                    today_baseline_calls = todays_calls_so_far(YELP_POOL)
 
             # -- Display status ---------------------------------------
             combo_num = city_idx * len(all_categories) + cat_idx + 1
             total = state['total_combos']
+
+            pool_status = YELP_POOL.status()
+            api_count = sum(s["daily_used"] for s in pool_status)
+            api_limit = sum(s["daily_limit"] for s in pool_status)
 
             tui.update(
                 city=city,
@@ -885,23 +1265,41 @@ def run_pipeline(reset=False):
                 businesses_found=state['total_businesses_found'],
                 new_to_silver=state['total_businesses_new_to_silver'],
                 silver_rows=state['silver_rows_current'],
-                api_count=usage.get('count', 0),
-                daily_limit=DAILY_LIMIT,
+                api_count=api_count,
+                daily_limit=api_limit,
+                pool_status=pool_status,
+                soft_cap=daily_soft_cap,
+                soft_cap_used=todays_calls_so_far(YELP_POOL) - today_baseline_calls,
                 status_msg='[bold cyan]Fetching from Yelp API...[/bold cyan]  [dim]Press Ctrl+C to pause[/dim]',
             )
 
             # -- Fetch from Yelp --------------------------------------
-            businesses, api_calls = fetch_businesses(city, alias, YELP_API_KEY, log_func=tui.log)
+            businesses, api_calls = fetch_businesses(city, alias, YELP_POOL, log_func=tui.log)
 
             if businesses is None:
                 if api_calls == 0:
+                    # Either pool exhausted before we started, or hard network failure.
+                    if YELP_POOL.acquire() is None:
+                        tui.log(f'All keys exhausted before {city}/{title}. Sleeping until recovery.', 'WARN')
+                        save_state(state)
+                        sleep_until_pool_recovery(tui, YELP_POOL)
+                        # Don't increment completed; retry this combo on the next loop pass
+                        continue
                     tui.log(f'Skipped {city}/{title} -- network/API error', 'ERROR')
                     state['errors'].append(f'{city}/{alias}: API error')
+                    save_state(state)
+                    continue
                 else:
-                    tui.log(f'Skipped {city}/{title} -- rate limited', 'WARN')
-                save_state(state)
-                sleep_until_midnight(tui)
-                continue
+                    # We started fetching but ran out of keys mid-way.
+                    if YELP_POOL.acquire() is None:
+                        tui.log(f'Pool exhausted mid-fetch on {city}/{title}. Sleeping until recovery.', 'WARN')
+                        save_state(state)
+                        sleep_until_pool_recovery(tui, YELP_POOL)
+                    else:
+                        tui.log(f'Transient error on {city}/{title}; skipping and continuing.', 'WARN')
+                        state['errors'].append(f'{city}/{alias}: transient (skipped)')
+                        save_state(state)
+                    continue
 
             # -- Dedup by business ID ---------------------------------
             seen_ids = set()
@@ -913,6 +1311,8 @@ def run_pipeline(reset=False):
 
             if not unique_businesses:
                 tui.log(f'{city}/{title}: 0 businesses found', 'SKIP')
+                # Phase 2c: track empty results
+                state['empty_category_counts'][alias] = state['empty_category_counts'].get(alias, 0) + 1
                 state['completed_count'] += 1
                 save_state(state)
                 cat_start = 0
@@ -962,9 +1362,17 @@ def run_pipeline(reset=False):
             # -- Log result -------------------------------------------
             tui.log(f'{city}/{title}: {len(unique_businesses)} businesses -> {filename}', 'OK')
 
-            for _ in range(6):
-                tui.handle_input()
-                time.sleep(0.05)
+            # Tiny breather between combos and a check for user-requested quit.
+            # The keyboard thread handles scrolling continuously, so no polling
+            # loop is needed here.
+            time.sleep(0.5)
+            if tui.quit_requested:
+                tui.log('Quit requested by user (q). Saving state and exiting.', 'WARN')
+                state['status'] = 'paused'
+                save_state(state)
+                tui.stop()
+                console.print('[yellow]Pipeline paused. Run again to resume.[/yellow]')
+                sys.exit(0)
 
         cat_start = 0
 

@@ -14,7 +14,7 @@ logger = get_logger("scraper")
 from config import (
     INPUT_CSV_PRIMARY, OUTPUT_CSV, FAILED_CSV, ERROR_RETRY_CSV,
     BATCH_LIMIT, MODELS, MAX_CRAWL_RETRIES,
-    ENABLE_FIRECRAWL, SOCIALS_CSV,
+    ENABLE_FIRECRAWL, SOCIALS_CSV, DIRECTORY_SKIP_DOMAINS,
 )
 from fetcher import discover_links, fetch_all_pages
 from extractor import extract_all
@@ -24,7 +24,9 @@ from layer2_search import find_business_url
 from analytics import record_row_processed, record_no_website_enriched, start_session, end_session
 
 # ── Session-level URL cache to avoid re-searching same business ──────────────
+# Capped at 2000 entries to prevent unbounded memory growth
 _url_cache = {}
+_URL_CACHE_MAX = 2000
 
 
 def pick_best_email(page_data_list: list, fallback_email: str = 'N/A') -> str:
@@ -82,22 +84,31 @@ def pick_best_address(page_data_list: list, fallback_address: str = '') -> str:
 
 import threading
 _socials_lock = threading.Lock()
+# In-memory cache of socials rows keyed by "title|address" to avoid O(n²) file reads
+_socials_cache: dict = {}
+_socials_cache_loaded = False
+
+def _ensure_socials_cache():
+    """Load socials.csv into _socials_cache once."""
+    global _socials_cache_loaded
+    if _socials_cache_loaded:
+        return
+    if os.path.isfile(SOCIALS_CSV) and os.path.getsize(SOCIALS_CSV) > 0:
+        try:
+            with open(SOCIALS_CSV, 'r', newline='', encoding='utf-8') as f:
+                for row in csv.DictReader(f):
+                    key = f"{row.get('Listing Title','').strip().lower()}|{row.get('Listing Address','').strip().lower()}"
+                    _socials_cache[key] = row
+        except Exception as e:
+            logger.error(f"Error loading socials cache: {e}")
+    _socials_cache_loaded = True
 
 def save_social_links(title: str, address: str, social_links: list):
     """Save extracted social media URLs to data/silver/socials.csv, preventing duplicates."""
     if not social_links:
         return
 
-    platforms = {
-        'Facebook': '',
-        'Instagram': '',
-        'Twitter': '',
-        'LinkedIn': '',
-        'YouTube': '',
-        'TikTok': '',
-        'Pinterest': ''
-    }
-
+    platforms = {'Facebook': '', 'Instagram': '', 'Twitter': '', 'LinkedIn': '', 'YouTube': '', 'TikTok': '', 'Pinterest': ''}
     for url in social_links:
         url_lower = url.lower()
         if 'facebook.com' in url_lower:
@@ -119,50 +130,28 @@ def save_social_links(title: str, address: str, social_links: list):
         return
 
     header = ['Listing Title', 'Listing Address', 'Facebook', 'Instagram', 'Twitter', 'LinkedIn', 'YouTube', 'TikTok', 'Pinterest']
+    cache_key = f"{title.strip().lower()}|{address.strip().lower()}"
 
     with _socials_lock:
-        existing_rows = []
-        updated = False
+        _ensure_socials_cache()
 
-        if os.path.isfile(SOCIALS_CSV) and os.path.getsize(SOCIALS_CSV) > 0:
-            try:
-                with open(SOCIALS_CSV, 'r', newline='', encoding='utf-8') as f:
-                    reader = csv.DictReader(f)
-                    existing_rows = list(reader)
-            except Exception as e:
-                logger.error(f"Error reading socials.csv: {e}")
-
-        # Check if the title + address already exists
-        for row in existing_rows:
-            r_title = row.get('Listing Title', '').strip().lower()
-            r_addr = row.get('Listing Address', '').strip().lower()
-            if r_title == title.strip().lower() and r_addr == address.strip().lower():
-                for plat, val in platforms.items():
-                    if val:
-                        row[plat] = val
-                updated = True
-                break
-
-        if not updated:
-            new_row = {
-                'Listing Title': title,
-                'Listing Address': address,
-                'Facebook': platforms['Facebook'],
-                'Instagram': platforms['Instagram'],
-                'Twitter': platforms['Twitter'],
-                'LinkedIn': platforms['LinkedIn'],
-                'YouTube': platforms['YouTube'],
-                'TikTok': platforms['TikTok'],
-                'Pinterest': platforms['Pinterest']
+        if cache_key in _socials_cache:
+            row = _socials_cache[cache_key]
+            for plat, val in platforms.items():
+                if val:
+                    row[plat] = val
+        else:
+            _socials_cache[cache_key] = {
+                'Listing Title': title, 'Listing Address': address,
+                **platforms
             }
-            existing_rows.append(new_row)
 
         try:
             os.makedirs(os.path.dirname(SOCIALS_CSV), exist_ok=True)
             with open(SOCIALS_CSV, 'w', newline='', encoding='utf-8') as f:
                 writer = csv.DictWriter(f, fieldnames=header)
                 writer.writeheader()
-                writer.writerows(existing_rows)
+                writer.writerows(_socials_cache.values())
         except Exception as e:
             logger.error(f"Error writing socials.csv: {e}")
 
@@ -171,33 +160,8 @@ def save_social_links(title: str, address: str, social_links: list):
 # URL VALIDATION
 # =============================================================================
 
-_DIRECTORY_DOMAINS = [
-    'yellowpages.com', 'manta.com', 'bbb.org',
-    'chamberofcommerce.com', 'superpages.com', 'merchantcircle.com',
-    'citysearch.com', 'angi.com', 'thumbtack.com', 'bizjournals.com',
-    'hotfrog.com', 'cylex.us.com', 'infobel.com', 'tupalo.com',
-    'lafayettetravel.com', 'restaurantji.com', 'local.yahoo.com',
-    'usarestaurants.info', 'findglocal.com', 'edan.io',
-    'res-menu.net', 'cybo.com', 'menu-res.com', 'menupix.com',
-    'goto-restaurants.com', 'hey-restaurants.com', 'allbiz.com',
-    'mymenuweb.com', 'mapquest.com',
-    # Search engines / portal loops
-    'google.com', 'duckduckgo.com', 'bing.com', 'yahoo.com',
-    # New directory/aggregator sites
-    'wheree.com', 'menu-world.com', 'menu-world.org',
-    'restaurantguru.com', 'restaurantjump.com', 'restaurantnearme.com',
-    'restaurant360.com', 'restaurant-near-me.com',
-    # Delivery / ordering platforms
-    'doordash.com', 'order.online', 'ubereats.com', 'grubhub.com',
-    'seamless.com', 'postmates.com', 'menufy.com', 'ezcater.com',
-    # Review / travel aggregators
-    'tripadvisor.com', 'foursquare.com',
-]
-
-_SOCIAL_DOMAINS = [
-    'facebook.com', 'instagram.com', 'twitter.com', 'x.com',
-    'linkedin.com', 'tiktok.com', 'pinterest.com', 'youtube.com',
-]
+# Use shared skip-domain list from config (single source of truth)
+_DIRECTORY_DOMAINS = DIRECTORY_SKIP_DOMAINS
 
 
 def _is_valid_business_url(url: str) -> bool:
@@ -207,28 +171,21 @@ def _is_valid_business_url(url: str) -> bool:
     url_lower = url.lower().strip()
     if not url_lower.startswith('http'):
         return False
-    # Yelp redirect/ad URLs
     if 'yelp.com/adredir' in url_lower or 'yelp.com/biz/' in url_lower:
         return False
-    # Directory / aggregator domains
     from urllib.parse import urlparse as _urlparse
     parsed = _urlparse(url_lower)
     netloc = parsed.netloc.lower().replace('www.', '')
     for skip_domain in _DIRECTORY_DOMAINS:
         if netloc == skip_domain or netloc.endswith('.' + skip_domain):
             return False
-    # Social media pages are NOT official business websites —
-    # treat as invalid so we search for the real website
-    for social in _SOCIAL_DOMAINS:
-        if netloc == social or netloc.endswith('.' + social):
-            return False
     return True
 
 
 def _strip_yelp_redirect(url: str) -> str:
     """Extract the real URL from a Yelp advertising redirect URL."""
-    if not url:
-        return ''
+    if not url or 'yelp.com/adredir' not in url:
+        return url
     import re as _re
     from urllib.parse import unquote as _unquote
     match = _re.search(r'url=([^&]+)', url)
@@ -472,7 +429,7 @@ async def process_csv(
                 existing_long_desc = row.get('Listing Long Description', '').strip()
 
                 needs_scraping = any(
-                    not val or val.upper() == 'N/A'
+                    not val or val.upper() in ('N/A', 'SCRAPE_FAILED')
                     for val in [existing_email, existing_url, existing_short_desc, existing_long_desc]
                 )
 
@@ -518,6 +475,8 @@ async def process_csv(
                                     logger.info(f"URL invalid for '{listing_title}', searching...")
                                     discovered_url = await find_business_url(listing_title, listing_address)
                                     if discovered_url:
+                                        if len(_url_cache) >= _URL_CACHE_MAX:
+                                            _url_cache.pop(next(iter(_url_cache)))
                                         _url_cache[cache_key] = discovered_url
                                         logger.info(f"Found URL for '{listing_title}': {discovered_url}")
                                         log_business_event("url_discovered", business_name=listing_title, city=None, category=None, data={"url": discovered_url, "method": "ddg_search"})
@@ -709,7 +668,7 @@ async def retry_blank_urls(
     """
     header = [
         'Listing Title', 'Listing Email', 'Listing URL', 'Listing Address',
-        'Listing Short Description', 'Listing Long Description', 'Listing Phone'
+        'Listing Short Description', 'Listing Long Description'
     ]
 
     if not os.path.isfile(csv_output_file) or os.path.getsize(csv_output_file) == 0:
@@ -785,18 +744,39 @@ async def retry_blank_urls(
                 result = await process_row_http(listing_title, listing_address, ddg_url)
                 layer = 'ddg'
                 found_url = result.get('url', 'N/A')
-                if found_url and found_url.upper() != 'N/A':
+                short_check = result.get('short_description', 'N/A')
+                long_check = result.get('long_description', 'N/A')
+                desc_good = (short_check and short_check.upper() != 'N/A' and short_check.strip() != '') or \
+                            (long_check and long_check.upper() != 'N/A' and long_check.strip() != '')
+                if found_url and found_url.upper() != 'N/A' and desc_good:
                     urls_found += 1
-                    # Check if descriptions are good enough
-                    short_check = result.get('short_description', 'N/A')
-                    long_check = result.get('long_description', 'N/A')
-                    if (short_check and short_check.upper() != 'N/A' and short_check.strip() != '') or \
-                       (long_check and long_check.upper() != 'N/A' and long_check.strip() != ''):
-                        result = result  # use DDG result directly
-                    else:
-                        result = None  # descriptions bad, fall through to browser
+                    existing_email = row.get('Listing Email', '').strip()
+                    existing_short = row.get('Listing Short Description', '').strip()
+                    existing_long = row.get('Listing Long Description', '').strip()
+                    row['Listing Email'] = result['email'] if not existing_email or existing_email.upper() == 'N/A' else existing_email
+                    row['Listing URL'] = found_url
+                    row['Listing Address'] = result['address'] if not listing_address or listing_address.upper() == 'N/A' else listing_address
+                    row['Listing Short Description'] = result['short_description'] if not existing_short or existing_short.upper() == 'N/A' else existing_short
+                    row['Listing Long Description'] = result['long_description'] if not existing_long or existing_long.upper() == 'N/A' else existing_long
+                    if status_callback:
+                        status_callback(f"✅ Updated (DDG): {listing_title} → URL: {found_url}")
+                    record_row_processed(listing_title, success=True, urls_found=1)
+                    rows_processed += 1
+                    layer_counts[layer] = layer_counts.get(layer, 0) + 1
+                    rotate_model()
+                    _write_scraper_state({
+                        'current_row': loop_idx + 1,
+                        'total_rows': total_to_retry,
+                        'rows_processed': rows_processed,
+                        'failed_count': len(failed_rows),
+                        'current_title': listing_title,
+                        'model_stats': get_model_stats(),
+                        'session_id': session_id,
+                        'layer_stats': layer_counts,
+                    })
+                    continue
                 else:
-                    result = None
+                    result = None  # descriptions bad or no URL, fall through to browser
             except Exception as e:
                 if status_callback:
                     status_callback(f"⚠️ DDG HTTP failed: {str(e)[:80]}")
@@ -1310,18 +1290,11 @@ async def retry_error_csv(
 
 
 async def main(start_line: int = 1):
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    csv_output_file = os.path.join(script_dir, 'silver_output.csv')
-    csv_input_file = os.path.join(script_dir, 'silver_filtered_from_3000.csv')
-
-    def print_status(msg):
-        print(msg)
-
     result = await process_csv(
-        csv_input_file=csv_input_file,
-        csv_output_file=csv_output_file,
+        csv_input_file=INPUT_CSV_PRIMARY,
+        csv_output_file=OUTPUT_CSV,
         start_line=start_line,
-        status_callback=print_status,
+        status_callback=print,
     )
 
     stats = result.get('model_stats', {})
@@ -1337,10 +1310,7 @@ async def main(start_line: int = 1):
 
     failed_count = result.get('failed_rows', 0)
     if failed_count:
-        print(f"\n❌ {failed_count} row(s) failed — saved to scrape_failed_rows.csv")
-        failed_path = os.path.join(script_dir, 'scrape_failed_rows.csv')
-        if os.path.isfile(failed_path):
-            print(f"   Review: {failed_path}")
+        print(f"\n❌ {failed_count} row(s) failed — saved to {os.path.basename(FAILED_CSV)}")
 
 
 if __name__ == "__main__":

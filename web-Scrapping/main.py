@@ -16,14 +16,21 @@ if script_dir not in sys.path:
 
 from scrape import scrape_website
 from generate_csv_file import generate_csv
-from rate_limiter import yelp_usage_summary
+from rate_limiter import yelp_usage_summary, YelpKeyPool
 
 project_root = os.path.dirname(script_dir)
-load_dotenv(os.path.join(project_root, '.env'))
+load_dotenv(os.path.join(project_root, '.env'), override=True)
 
-API_KEY = os.getenv("YELP_API_KEY")
-if not API_KEY:
-    st.error("YELP_API_KEY not found in .env file. Please check your configuration.")
+# Build the Yelp key pool (loads YELP_API_KEY / _2 / _3 from .env and shares
+# usage tracking with auto_yelp_pipeline.py via web-Scrapping/yelp_usage.json).
+@st.cache_resource
+def _build_yelp_pool():
+    return YelpKeyPool.from_env(env_path=os.path.join(project_root, '.env'))
+
+YELP_POOL = _build_yelp_pool()
+
+if YELP_POOL.empty:
+    st.error("No YELP_API_KEY / YELP_API_KEY_2 / YELP_API_KEY_3 found in .env. Please check your configuration.")
     st.stop()
 
 
@@ -129,7 +136,8 @@ def scrape_site():
         'term': term.strip(),
         'location': location.strip(),
         'categories': final_aliases,
-        'api_key': API_KEY
+        # Pass the pool so scrape.py rotates per request and tracks per-key usage
+        'pool': YELP_POOL,
     }
 
     if st.button('Scrape Site'):
@@ -149,6 +157,7 @@ def scrape_site():
                 result = scrape_website(search_info, progress_callback=update_progress)
 
             progress_bar.empty()
+            # Pool handles per-request rotation; no need to bump a session-state index here.
 
             if isinstance(result, pd.DataFrame) and not result.empty:
                 st.session_state.business_data = result

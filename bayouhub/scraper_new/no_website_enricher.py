@@ -30,16 +30,26 @@ from config import (
 from llm_client import generate_no_website_descriptions, generate_ddg_only_descriptions
 
 _yelp_key_index = 0
+_yelp_dead_keys: set = set()
 
 
 def _get_yelp_key() -> str:
     global _yelp_key_index
     keys = YELP_API_KEYS if YELP_API_KEYS else []
-    if not keys:
+    alive = [(i, k) for i, k in enumerate(keys) if i not in _yelp_dead_keys]
+    if not alive:
         return ""
-    key = keys[_yelp_key_index % len(keys)]
+    idx, key = alive[_yelp_key_index % len(alive)]
     _yelp_key_index += 1
     return key
+
+
+def _mark_yelp_key_dead(key: str):
+    keys = YELP_API_KEYS if YELP_API_KEYS else []
+    for i, k in enumerate(keys):
+        if k == key:
+            _yelp_dead_keys.add(i)
+            logger.error(f"Yelp key #{i+1} marked dead (401)")
 
 
 def _extract_city(address: str) -> str:
@@ -77,12 +87,22 @@ async def _yelp_api_search(title: str, address: str) -> Optional[dict]:
             resp.raise_for_status()
             data = resp.json()
             businesses = data.get("businesses", [])
-            if businesses:
-                # Simple best-match: highest review count
-                businesses.sort(key=lambda b: b.get("review_count", 0), reverse=True)
-                return businesses[0]
+            if not businesses:
+                return None
+            # Pick best match by name similarity + address proximity, not review count
+            title_lower = title.lower()
+            def _score(b):
+                name_score = sum(1 for w in title_lower.split() if w in b.get("name", "").lower())
+                # Prefer businesses in the same city
+                biz_city = b.get("location", {}).get("city", "").lower()
+                addr_lower = address.lower()
+                city_score = 2 if biz_city and biz_city in addr_lower else 0
+                return name_score + city_score
+            businesses.sort(key=_score, reverse=True)
+            return businesses[0]
     except httpx.HTTPStatusError as e:
         if e.response.status_code == 401:
+            _mark_yelp_key_dead(key)
             return None
         logger.error(f"Yelp API search failed for '{title}': {e}")
     except Exception as e:
@@ -107,6 +127,7 @@ async def _yelp_api_reviews(business_id: str) -> list:
             return [r.get("text", "").strip() for r in reviews if r.get("text")]
     except httpx.HTTPStatusError as e:
         if e.response.status_code == 401:
+            _mark_yelp_key_dead(key)
             return []
         logger.error(f"Yelp reviews API failed for '{business_id}': {e}")
     except Exception as e:
@@ -187,16 +208,11 @@ async def _ddg_knowledge_search(title: str, address: str) -> str:
     query = f'"{title}" {address}'
     try:
         from duckduckgo_search import DDGS
-        # Random delay before search
+        import asyncio
         await asyncio.sleep(random.uniform(1.0, 2.0))
-        with DDGS() as ddgs:
-            results = list(ddgs.text(query, max_results=5))
-
-        snippets = []
-        for r in results:
-            body = r.get("body", "").strip()
-            if body and len(body) > 30:
-                snippets.append(body)
+        loop = asyncio.get_event_loop()
+        results = await loop.run_in_executor(None, lambda: list(DDGS().text(query, max_results=5)))
+        snippets = [r.get("body", "").strip() for r in results if len(r.get("body", "").strip()) > 30]
         return "\n".join(snippets[:3])
     except Exception as e:
         logger.error(f"DDG search failed for '{title}': {e}")
@@ -204,34 +220,19 @@ async def _ddg_knowledge_search(title: str, address: str) -> str:
 
 
 async def _ddg_fallback_search(title: str, city: str) -> list:
-    """Broad DuckDuckGo search using name + city only (no street address).
-    
-    Returns a list of result dicts with keys: title, href, body.
-    """
-    if not city:
-        query = f'"{title}" review'
-    else:
-        query = f'"{title}" {city} review'
-    
+    """Broad DuckDuckGo search using name + city only."""
+    query = f'"{title}" {city} review' if city else f'"{title}" review'
     try:
         from duckduckgo_search import DDGS
-        # Random delay before search
+        import asyncio
         await asyncio.sleep(random.uniform(1.5, 3.0))
-        with DDGS() as ddgs:
-            results = list(ddgs.text(query, max_results=10))
-        
-        clean_results = []
-        for r in results:
-            body = r.get("body", "").strip()
-            href = r.get("href", "").strip()
-            result_title = r.get("title", "").strip()
-            if body and len(body) > 20 and href.startswith("http"):
-                clean_results.append({
-                    "title": result_title,
-                    "href": href,
-                    "body": body,
-                })
-        return clean_results
+        loop = asyncio.get_event_loop()
+        results = await loop.run_in_executor(None, lambda: list(DDGS().text(query, max_results=10)))
+        return [
+            {"title": r.get("title", ""), "href": r.get("href", ""), "body": r.get("body", "")}
+            for r in results
+            if len(r.get("body", "").strip()) > 20 and r.get("href", "").startswith("http")
+        ]
     except Exception as e:
         logger.error(f"DDG fallback search failed for '{title}': {e}")
     return []

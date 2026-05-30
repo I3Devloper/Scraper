@@ -9,7 +9,7 @@ from logging_config import get_logger
 
 logger = get_logger("fetcher")
 
-from config import USER_AGENT, REQUEST_TIMEOUT, MAX_CONCURRENT_PAGES, MAX_PAGES_PER_SITE, SKIP_PATTERNS
+from config import USER_AGENT, REQUEST_TIMEOUT, MAX_CONCURRENT_PAGES, MAX_PAGES_PER_SITE, SKIP_PATTERNS, HEADLESS_FIRST
 from analytics import record_http_fetch
 
 # ... (rest of the code remains similar but with added delays)
@@ -238,7 +238,7 @@ async def fetch_page_with_playwright(url: str, timeout_ms: int = 45000) -> tuple
     try:
         async with async_playwright() as p:
             browser = await p.chromium.launch(
-                headless=True,
+                headless=not HEADLESS_FIRST,
                 args=[
                     '--disable-blink-features=AutomationControlled',
                     '--no-sandbox',
